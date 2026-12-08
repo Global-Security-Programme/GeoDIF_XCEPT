@@ -15,10 +15,10 @@
    THEME — change these to restyle the whole page
    ========================================================= */
 :root{
-  /* All backgrounds are shades of Oxford blue (#002147) */
-  --header-bg:     #0b1f45;   /* top bar with logos (original StoryMap blue) */
-  --bg:            #001a38;   /* page background */
-  --stage-bg:      #001c3d;   /* behind the maps */
+  /* Page backgrounds are Oxford blue (#002147); cards and badges a little lighter */
+  --header-bg:     #002147;   /* top bar with logos */
+  --bg:            #002147;   /* page background */
+  --stage-bg:      #002147;   /* behind the maps */
   --surface:       #002147;   /* narrative panels (true Oxford blue) */
   --surface-2:     #0a2d57;   /* tip cards / badges */
   --surface-3:     #143866;   /* hover */
@@ -88,7 +88,7 @@ p{margin:0 0 1em}
    ========================================================= */
 .section-nav{
   position:sticky;top:var(--header-h);z-index:40;height:var(--nav-h);
-  background:rgba(0,26,56,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
+  background:rgba(0,33,71,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--border);
 }
 .section-nav ul{list-style:none;margin:0 auto;padding:0 16px;height:100%;display:flex;gap:4px;justify-content:center;overflow-x:auto;scrollbar-width:none}
 .section-nav li{flex:none}
