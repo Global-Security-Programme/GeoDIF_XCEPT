@@ -1,157 +1,157 @@
 ﻿"Case","Location","longitude","latitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
-"somalia","Abudwak, Galgaduud, Galmudug, Somalia",46.2247,6.24585,"locality","single-flow site","transit","","weapons","ammunition","yes",1,1
-"somalia","Afghanistan",66.0247118,33.83113707,"country","insufficient geographical accuracy","supply","","drugs","heroin","",,
-"somalia","Ajdabiya, Libya",20.22625,30.75545,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Al Ghayzah, Al Mahrah, Yemen",52.17605,16.20787,"locality","single-flow site","transit; market","Somali nationals","weapons","small arms","yes",1,1
-"somalia","Al Haibala, Yemen",47.79779,13.93191,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Al Kufra, Libya",22.21667,23.76667,"state/province","insufficient geographical accuracy","transit","Libyan Arab armed forces (laaf)","people","","yes",0,0
-"somalia","Al Mahrah, Yemen",51.5,17,"state/province","insufficient geographical accuracy","supply","","weapons","","yes",0,1
-"somalia","Al Mukalla, Yemen",49.12424,14.54248,"locality","trafficking hub","supply; transit; market","","weapons; people","","yes",1,1
-"somalia","Alula, Somalia",50.7564424,11.9630113,"locality","single-flow site","transit; market","Yemeni nationals","weapons","","yes",1,1
-"somalia","Ash Shihr, Yemen",49.607146,14.7618839,"locality","trafficking hub","supply; transit","Islamic state of Yemen","weapons","small arms; ammunition; explosives","yes",1,1
-"somalia","Awaday, Ethiopia",42.04582,9.35773,"locality","single-flow site","supply","","drugs","khat","no",0,0
-"somalia","Ba'ad, Somalia",49.4477386,11.3498423,"locality","trafficking hub","market","isis Somalia","weapons","small arms; ammunition; explosives","no",1,1
-"somalia","Balhaf, Yemen",48.18333,13.96667,"locality","trafficking hub","supply; transit","","weapons; people","","yes",1,1
-"somalia","Balochistan, Pakistan",65.64355,28.47849,"state/province","insufficient geographical accuracy","transit","African drug networks","drugs","heroin","yes",0,0
-"somalia","Bandar Abbas, Iran",56.2808,27.1865,"locality","trafficking hub","supply; transit","Iranian and Pakistani nationals","weapons; other","small arms; ammunition; heavy weaponary; military equipment; chemical feltilizer","yes",1,1
-"somalia","Bani Walid, Libya",14.0146127,31.7502578,"locality","single-flow site","transit; market","Libyan nationals; Libyan armed groups","people","children abduction","no",0,0
-"somalia","Baran, Sanaag, Somalia",48.33591,10.71422,"locality","single-flow site","transit; market","","drugs","khat","no",0,1
-"somalia","Bari, Somalia",50.05138054,10.21923417,"state/province","insufficient geographical accuracy","transit","Islamic state of Yemen; isis Somalia","weapons","small arms","yes",0,1
-"somalia","Belet Hawo, Somalia",41.87997,3.9284,"locality","single-flow site","transit; market","","weapons","","yes",1,1
-"somalia","Beletweyne, Somalia",45.203082,4.7361931,"locality","single-flow site","transit; market","","weapons","","no",1,1
-"somalia","Belgium",4.661070427,50.64068294,"country","insufficient geographical accuracy","market","","people","","",,
-"somalia","Ben Guerdane, Tunisia",11.2160068,33.1398141,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Benghazi, Libya",20.1005788,32.1063072,"locality","single-flow site","transit","al-houbani network; al-katani network","people","","yes",1,1
-"somalia","Berbera, Somalia",45.0178637,10.4402993,"locality","trafficking hub","supply; transit; market","Somali nationals","weapons","small arms; heavy weaponry; ammunition","yes",1,1
-"somalia","Bir Ali, Yemen",48.34597112,14.02534682,"locality","trafficking hub","supply; transit","","weapons; people","","yes",0,1
-"somalia","Bosaso Port, Somalia",49.18163,11.28919,"locality","trafficking hub","market","","weapons","small arms; ammunition","yes",1,1
-"somalia","Bosaso, Somalia",49.1822669,11.2800158,"locality","trafficking hub","supply; transit; market","","drugs; weapons; people","small arms; ammunition; military equipment","yes",1,1
-"somalia","Brava (Barawa), South West State, Somalia",44.0297,1.1132,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
-"somalia","Buhodle, Somalia",46.32667,8.23056,"locality","trafficking hub","transit; market","","drugs; weapons","khat","yes",1,1
-"somalia","Bulo Haaji, Jubaland, Somalia  ",41.9834664,-0.629902833,"locality","trafficking hub","market","al-Shabaab","weapons","small arms; ammunition","yes",1,1
-"somalia","Burco, Somalia",45.544991,9.5294004,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Burum, Yemen",48.79005,14.42198,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Busia, Kenya",34.19307258,0.385691642,"state/province","insufficient geographical accuracy","transit","","people","","yes",1,1
-"somalia","Buur Gaabo, Somalia",41.8349802,-1.2156062,"locality","single-flow site","supply","","other","charcoal","yes",1,1
-"somalia","Castelverde, Libya",13.71467,32.74506,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Chabahar, Iran",60.643,25.2919,"locality","single-flow site","transit","Iranian nationals","weapons","heavy weaponry","yes",1,1
-"somalia","Chad",18.67416575,15.37626485,"country","insufficient geographical accuracy","transit","","people","","",,
-"somalia","Dadaab, Kenya",40.42139404,0.075026951,"state/province","insufficient geographical accuracy","supply","","people","","yes",0,1
-"somalia","Debdeb, Algeria",9.4184404,29.9671591,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Dhubab, Yemen",43.4108149,12.9430251,"locality","single-flow site","supply","Yemeni nationals","weapons","","yes",1,1
-"somalia","Djibouti",42.58017759,11.73376365,"country","insufficient geographical accuracy","supply; transit; market","Somali nationals","weapons; people","children slavery; domestic sex trafficking","",,
-"somalia","Dolow, Somalia",42.07861,4.16639,"locality","single-flow site","transit; market","","weapons","","yes",1,1
-"somalia","Dubai, United Arab Emirates",55.2926806,25.2674058,"locality","single-flow site","transit; market","Somali nationals","weapons","small arms","",1,1
-"somalia","Dubai airport, United Arab Emirates",55.36444,25.25278,"locality","single-flow site","transit","","weapons","small arms","no",1,1
-"somalia","Duqm port, Oman",57.71087,19.66132,"locality","single-flow site","transit","","other","charcoal","yes",1,1
-"somalia","Duqm, Oman",57.24559328,19.26604604,"state/province","insufficient geographical accuracy","transit","","other","charcoal","yes",1,1
-"somalia","Egypt",29.87049486,26.51227349,"country","insufficient geographical accuracy","transit","","people","","",,
-"somalia","El Dhoofar, Somalia",49.04977495,10.62705663,"locality","single-flow site","transit","","people","","no",0,1
-"somalia","El Maan, Benadir, Somalia",45.58339635,2.228875402,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
-"somalia","El Wak, Somalia",41.411,2.656,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",1,1
-"somalia","Elaio, Somalia",48.8931,11.2438,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Elkere District, Afdere zone, Ethiopia",42.180992,5.2195867,"locality","single-flow site","transit","","weapons","small arms","yes",0,0
-"somalia","Eritrea",38.86066691,15.36279679,"country","insufficient geographical accuracy","supply; transit","","people","children abduction","",,
-"somalia","Ethiopia",39.64475013,8.619088938,"country","insufficient geographical accuracy","supply; transit; market","isil Libya; Libyan nationals","drugs; weapons; people; other","khat; small arms; ammunition; wild life","",,
-"somalia","Farawayne, Somalia",43.67342225,9.333536404,"locality","single-flow site","supply; transit","","people","","yes",1,1
-"somalia","Florence, Italy",11.2569291,43.7686976,"locality","single-flow site","supply","Somali and Italian nationals","weapons","military vehicles","",0,0
-"somalia","Galdogob, Somalia",47.22166,7.03917,"state/province","insufficient geographical accuracy","transit; market","","drugs; weapons","khat","yes",1,1
-"somalia","Galkayo, Somalia",47.43083,6.76972,"locality","trafficking hub","transit; market","","drugs; weapons","khat","no",0,1
-"somalia","Galmudug, Somalia",48,6,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",0,1
-"somalia","Garissa, Kenya",39.652735,-0.4459246,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Garowe, Somalia",48.48284,8.40207,"locality","trafficking hub","transit; market","","drugs; weapons","khat","no",1,1
-"somalia","Ghadamis, Libya",9.4938876,30.1321181,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Gobwen (Goobweyn), Lower Juba, Somalia",42.60241,-0.24913,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
-"somalia","Goraya-Cowl, Somalia",43.2379829,9.8670358,"locality","single-flow site","supply; transit","","people","","yes",1,1
-"somalia","Greece",22,39,"country","insufficient geographical accuracy","market","","people","","",,
-"somalia","Guangzhou, Guangdong, China",113.25,23.11667,"locality","single-flow site","supply","Norwegian national","weapons","small arms","no",1,1
-"somalia","Guumays, Somalia",46.83333,8.86667,"locality","single-flow site","transit","","people","","no",0,1
-"somalia","Hadado, Kenya",39.28392,1.47355,"locality","single-flow site","transit","Somali and Kenyan nationals","weapons","","no",0,0
-"somalia","Hadramawt, Yemen",48.67642832,16.26224162,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",,
-"somalia","Hamriyah port, Dubai, United Arab Emirates",55.33447,25.2993184,"locality","single-flow site","market","","other","charcoal","yes",1,1
-"somalia","Harar, Ethiopia",42.112858,9.310293,"locality","single-flow site","transit","","drugs","khat","yes",0,0
-"somalia","Hargeisa Airport, Somalia",44.0833722,9.5178243,"locality","single-flow site","transit","","weapons","small arms","no",1,1
-"somalia","Hargeisa, Somalia",44.063606,9.5640624,"locality","trafficking hub","supply; transit","","drugs; people","khat","no",0,1
-"somalia","Hobyo, Galmudug, Somalia",48.5220435,5.3501566,"locality","trafficking hub","transit; market","al-Shabaab","drugs; weapons","heroin","yes",1,1
-"somalia","Hudun, Somalia",47.47764,9.1549,"locality","single-flow site","transit; market","","weapons","","no",0,0
-"somalia","Iran",54.30591026,32.55801995,"country","insufficient geographical accuracy","supply; transit","Yemeni and Somali nationals","drugs; weapons; other","chemical fertilizer; small arms; heroin","",,
-"somalia","Isiolo, Kenya",38.53954044,1.009414835,"state/province","insufficient geographical accuracy","transit","","weapons; people","","no",0,0
-"somalia","Italy",12.83333,42.83333,"country","insufficient geographical accuracy","market","","people","","",,
-"somalia","Jizan, Saudi Arabia",42.55111,16.88917,"locality","single-flow site","market","","people","","yes",1,1
-"somalia","Johannesburg, South Africa",28.045488,-26.201452,"locality","single-flow site","supply","","drugs","heroin","",0,0
-"somalia","Kakuma, Kenya",34.8710123,3.7046995,"locality","single-flow site","supply","","people","","yes",1,1
-"somalia","Kampala, Uganda",32.5781139,0.3156879,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Karamoja, Uganda",34.118507,2.998697,"locality","single-flow site","market","","weapons","","",1,1
-"somalia","Kenya",37.88969855,0.528430658,"country","insufficient geographical accuracy","supply; transit; market","al-Shabaab","drugs; weapons; people; other","khat; women; wild life; heroin","",,
-"somalia","Khawr al -Zubayr port, Iraq",48.01224,29.99458,"locality","single-flow site","transit; market","","other","charcoal","yes",1,1
-"somalia","Khora, Somalia",48.19773834,11.1613801,"locality","single-flow site","transit","Yemeni nationals","weapons","","yes",0,1
-"somalia","Khums, Libya",14.26191,32.64861,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Khyber Pakhtunkhwa, Pakistan",72.08946893,34.48687376,"state/province","insufficient geographical accuracy","supply","African drug networks","drugs","heroin","no",0,1
-"somalia","Kish, Iran",54.01944,26.55778,"locality","single-flow site","transit","","other","charcoal","yes",1,1
-"somalia","Kismayo, Somalia",42.5451601,-0.3627067,"locality","trafficking hub","supply; transit; market","Sudanese nationals","drugs; weapons; other","heroin; charcoal; small arms","yes",1,1
-"somalia","Konarak, Iran",60.3947487,25.3607502,"locality","trafficking hub","supply; transit","Iranian nationals","weapons","heavy weaponry; military equipment","yes",1,1
-"somalia","Lamu, Kenya",40.78891086,-2.047518983,"state/province","insufficient geographical accuracy","supply; transit","","drugs; weapons","khat; explosives","yes",1,1
-"somalia","Las Anod, Somalia",47.35971,8.47738,"locality","single-flow site","transit","","people","","no",0,1
-"somalia","Las Qoray, Somalia",48.1967,11.1595,"locality","single-flow site","transit; market","","weapons","","yes",1,1
-"somalia","Libya",18.03081915,27.04182158,"country","insufficient geographical accuracy","transit; market","","people","","",,
-"somalia","Lowyaddo, Somalia",43.258753,11.45554,"locality","single-flow site","supply; transit","","people","","yes",0,0
-"somalia","Mandera, Kenya",40.69402909,3.370055804,"state/province","insufficient geographical accuracy","transit","Somali and Kenyan nationals","weapons","","yes",0,1
-"somalia","Mareero, Somalia",49.3,11.33333,"locality","trafficking hub","transit; market","al-Shabaab","weapons; people","small arms; ammunition","yes",0,1
-"somalia","Marib, Yemen",45.3347547,15.4769914,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Marsabit, Kenya",37.57084879,2.980491275,"state/province","insufficient geographical accuracy","transit","","weapons","","no",0,1
-"somalia","Massawa Port, Eritrea",39.446883,15.612685,"locality","single-flow site","transit","Sudanese nationals","weapons","small arms","yes",1,1
-"somalia","Maydh, Somalia",47.2403,11.2211,"locality","single-flow site","transit; market","","weapons","","yes",1,1
-"somalia","Meru, Kenya",37.76459085,0.166838927,"state/province","insufficient geographical accuracy","supply","Somali nationals","drugs","khat","no",0,0
-"somalia","Mogadishu Airport, Somalia",45.303255299999996,2.0167366,"locality","single-flow site","transit; market","","drugs","khat","no",1,1
-"somalia","Mogadishu Port, Somalia",45.3223968,2.0500322,"locality","single-flow site","transit","","weapons","military equipment","yes",1,1
-"somalia","Mombasa, Kenya",39.663945,-4.0574645,"locality","single-flow site","transit; market","","people","","yes",1,1
-"somalia","Mwingi, Kenya",38.0587051,-0.933549,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Nairobi, Kenya",36.8200253,-1.2857857,"locality","single-flow site","transit; market","","people","","no",0,0
-"somalia","Najran, Saudi Arabia",44.12766,17.49326,"locality","single-flow site","market","","people","","yes",1,1
-"somalia","Niger",9.401672665,17.42088083,"country","insufficient geographical accuracy","transit","","people","","",,
-"somalia","Ningbo, China",121.54945,29.87819,"locality","single-flow site","supply; transit","al-Shabaab","weapons","military equipment","yes",1,1
-"somalia","Nishtun Port, Yemen",52.18417,15.82389,"locality","single-flow site","supply; transit","","weapons","","yes",1,1
-"somalia","Ogaden, Ethiopia",44,8,"state/province","insufficient geographical accuracy","transit","","weapons","","",0,0
-"somalia","Oog, Somalia",46.6188237,8.9349861,"locality","single-flow site","transit","","people","","no",0,1
-"somalia","Pakistan",70.21010364,30.314283,"country","insufficient geographical accuracy","transit","","drugs","heroin","",,
-"somalia","Puntland, Somalia",49,9,"state/province","insufficient geographical accuracy","supply; transit; market","al-Shabaab; isil Somalia","drugs; weapons","heavy weaponry; heroin; ammunition","no",1,1
-"somalia","Qandala, Somalia",49.8727175,11.4714061,"locality","single-flow site; route location","transit; market","Yemeni nationals; isis Somalia","weapons","small arms","yes",1,1
-"somalia","Qeshm, Iran",56.2691,26.9492,"locality","single-flow site","transit","","other","charcoal","yes",1,1
-"somalia","Ras Afun, Somalia",51.41408,10.44358,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
-"somalia","Ras Asir, Somalia",51.2868,11.834,"locality","trafficking hub; route location","transit","Yemeni nationals","drugs; weapons","heroin","yes",1,1
-"somalia","Ras Kamboni, Somalia",41.59188,-1.64064,"locality","trafficking hub","transit; market","","drugs; weapons","khat; explosives","yes",1,1
-"somalia","Ras al-Jdir, Libya",11.56755,33.1485,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Russia",96.80537153,61.98952618,"country","insufficient geographical accuracy","supply","","weapons","heavy weaponry","",,
-"somalia","Sa'dah, Yemen",43.760857,16.939651,"locality","single-flow site","supply; transit; market","","people","","yes",1,1
-"somalia","Sabratah, Libya",12.48845,32.79335,"locality","single-flow site","transit","","people","children abduction","yes",1,1
-"somalia","Salalah Port, Oman",53.99825629,16.94684835,"locality","route location","transit","","other","charcoal","yes",1,1
-"somalia","Samburu, Kenya",37.1183713,1.318064167,"state/province","insufficient geographical accuracy","transit","","people","","no",0,0
-"somalia","Saudi Arabia",44.54882706,24.12136953,"country","insufficient geographical accuracy","market","","people","children","",,
-"somalia","Shabwa, Yemen",47,15,"state/province","insufficient geographical accuracy","transit; market","","people","","yes",0,0
-"somalia","Shimbiro, Somalia",49.33732218,11.33165038,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Shinas port, Oman",56.4541295,24.7753273,"locality","single-flow site","transit","","other","charcoal","yes",1,1
-"somalia","Shoqra, Yemen",45.69709,13.35677,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Somalia",46.203105,4.404616061,"country","insufficient geographical accuracy","supply; transit; market","Somali nationals; Libyan nationals; Kenyan nationals; al-Shabaab; isis Somalia; Iranian nationals; Pakistani nationals","drugs; weapons; people; other","small arms; ammunition; heavy weaponry; children slavery; domestic sex trafficking; charcoal; heroin; wild life; military equipment","",,
-"somalia","Somaliland, Somalia",46,9,"state/province","insufficient geographical accuracy","supply; transit; market","Somali nationals","drugs; people; other","wild life; khat","no",0,1
-"somalia","South Africa",25.08504994,-28.99718229,"country","insufficient geographical accuracy","market","","people","","",,
-"somalia","South Sudan",30.34376567,7.263460914,"country","insufficient geographical accuracy","transit; market","","weapons; people","","",,
-"somalia","Sudan",30.00918912,16.05325413,"country","insufficient geographical accuracy","supply; transit","","people","","",,
-"somalia","Taiz, Yemen",44.02091,13.57952,"locality","single-flow site","supply","Somali nationals","drugs","khat","no",0,1
-"somalia","Tanzania",34.99532271,-6.438400133,"country","insufficient geographical accuracy","transit; market","","people","","",,
-"somalia","Tarhunah, Libya",13.6358242,32.434263,"locality","single-flow site","transit","","people","","no",1,1
-"somalia","Tazirbu, Libya",21.13063,25.70996,"locality","single-flow site","transit","","people","","no",0,0
-"somalia","Tebessa, Algeria",8.1205872,35.4051591,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Tog Wajaale, Ethiopia",43.3338996,9.5961391,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Tog Wajaale, Somaliland, Somalia",43.3358565,9.6008406,"locality","trafficking hub","transit; market","","drugs; people","khat","yes",1,1
-"somalia","Tripoli, Libya",13.1730786,32.8922194,"locality","single-flow site","transit","Libyan nationals; Libyan armed groups","people","","yes",1,1
-"somalia","Tubruq, Libya",23.9516188,32.0791772,"locality","single-flow site","transit","al-houbani network; al-katani network","people","","yes",1,1
-"somalia","Turkana, Kenya",35.4496031,3.18663611,"state/province","insufficient geographical accuracy","transit","","people","","yes",0,1
-"somalia","Turkey",35.14228627,39.06625065,"country","insufficient geographical accuracy","supply; transit","Sudanese nationals","weapons; people","small arms","",,
-"somalia","United Arab Emirates",54.32685818,23.91486962,"country","insufficient geographical accuracy","market","","people; other","children slavery; charcoal","",,
-"somalia","Wajir, Kenya",40.01714768,1.75504011,"state/province","insufficient geographical accuracy","transit","Somali and Kenyan nationals","weapons","","yes",0,0
-"somalia","Wardheer, Ethiopia",45.3434666,6.9734989,"locality","single-flow site","supply","","drugs","khat","no",0,0
-"somalia","Western Cape, South Africa",20.66961198,-33.05870791,"state/province","insufficient geographical accuracy","supply","","drugs","heroin","",0,0
-"somalia","Yemen",47.59395263,15.90520599,"country","insufficient geographical accuracy","supply; transit; market","Yemeni nationals; Islamic state of Yemen","weapons; people; other","small arms; ammunition; heavy weaponry; children slavery; domestic sex trafficking; charcoal; heroin; wild life; military equipment","",,
-"somalia","Zawiyah, Libya",12.725961,32.7593551,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Zliten, Libya",14.56874,32.46739,"locality","single-flow site","transit","","people","","yes",1,1
-"somalia","Zuwara, Libya",12.1009076,32.9300676,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Abudwak, Galgaduud, Galmudug, Somalia",46.2247,6.24585,"locality","single-flow site","transit","","weapons","ammunition","yes",1,1
+"Somalia","Afghanistan",66.0247118,33.83113707,"country","insufficient geographical accuracy","supply","","drugs","heroin","",,
+"Somalia","Ajdabiya, Libya",20.22625,30.75545,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Al Ghayzah, Al Mahrah, Yemen",52.17605,16.20787,"locality","single-flow site","transit; market","Somali nationals","weapons","small arms","yes",1,1
+"Somalia","Al Haibala, Yemen",47.79779,13.93191,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Al Kufra, Libya",22.21667,23.76667,"state/province","insufficient geographical accuracy","transit","Libyan Arab armed forces (laaf)","people","","yes",0,0
+"Somalia","Al Mahrah, Yemen",51.5,17,"state/province","insufficient geographical accuracy","supply","","weapons","","yes",0,1
+"Somalia","Al Mukalla, Yemen",49.12424,14.54248,"locality","trafficking hub","supply; transit; market","","weapons; people","","yes",1,1
+"Somalia","Alula, Somalia",50.7564424,11.9630113,"locality","single-flow site","transit; market","Yemeni nationals","weapons","","yes",1,1
+"Somalia","Ash Shihr, Yemen",49.607146,14.7618839,"locality","trafficking hub","supply; transit","Islamic state of Yemen","weapons","small arms; ammunition; explosives","yes",1,1
+"Somalia","Awaday, Ethiopia",42.04582,9.35773,"locality","single-flow site","supply","","drugs","khat","no",0,0
+"Somalia","Ba'ad, Somalia",49.4477386,11.3498423,"locality","trafficking hub","market","isis Somalia","weapons","small arms; ammunition; explosives","no",1,1
+"Somalia","Balhaf, Yemen",48.18333,13.96667,"locality","trafficking hub","supply; transit","","weapons; people","","yes",1,1
+"Somalia","Balochistan, Pakistan",65.64355,28.47849,"state/province","insufficient geographical accuracy","transit","African drug networks","drugs","heroin","yes",0,0
+"Somalia","Bandar Abbas, Iran",56.2808,27.1865,"locality","trafficking hub","supply; transit","Iranian and Pakistani nationals","weapons; other","small arms; ammunition; heavy weaponary; military equipment; chemical feltilizer","yes",1,1
+"Somalia","Bani Walid, Libya",14.0146127,31.7502578,"locality","single-flow site","transit; market","Libyan nationals; Libyan armed groups","people","children abduction","no",0,0
+"Somalia","Baran, Sanaag, Somalia",48.33591,10.71422,"locality","single-flow site","transit; market","","drugs","khat","no",0,1
+"Somalia","Bari, Somalia",50.05138054,10.21923417,"state/province","insufficient geographical accuracy","transit","Islamic state of Yemen; isis Somalia","weapons","small arms","yes",0,1
+"Somalia","Belet Hawo, Somalia",41.87997,3.9284,"locality","single-flow site","transit; market","","weapons","","yes",1,1
+"Somalia","Beletweyne, Somalia",45.203082,4.7361931,"locality","single-flow site","transit; market","","weapons","","no",1,1
+"Somalia","Belgium",4.661070427,50.64068294,"country","insufficient geographical accuracy","market","","people","","",,
+"Somalia","Ben Guerdane, Tunisia",11.2160068,33.1398141,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Benghazi, Libya",20.1005788,32.1063072,"locality","single-flow site","transit","al-houbani network; al-katani network","people","","yes",1,1
+"Somalia","Berbera, Somalia",45.0178637,10.4402993,"locality","trafficking hub","supply; transit; market","Somali nationals","weapons","small arms; heavy weaponry; ammunition","yes",1,1
+"Somalia","Bir Ali, Yemen",48.34597112,14.02534682,"locality","trafficking hub","supply; transit","","weapons; people","","yes",0,1
+"Somalia","Bosaso Port, Somalia",49.18163,11.28919,"locality","trafficking hub","market","","weapons","small arms; ammunition","yes",1,1
+"Somalia","Bosaso, Somalia",49.1822669,11.2800158,"locality","trafficking hub","supply; transit; market","","drugs; weapons; people","small arms; ammunition; military equipment","yes",1,1
+"Somalia","Brava (Barawa), South West State, Somalia",44.0297,1.1132,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Somalia","Buhodle, Somalia",46.32667,8.23056,"locality","trafficking hub","transit; market","","drugs; weapons","khat","yes",1,1
+"Somalia","Bulo Haaji, Jubaland, Somalia  ",41.9834664,-0.629902833,"locality","trafficking hub","market","al-Shabaab","weapons","small arms; ammunition","yes",1,1
+"Somalia","Burco, Somalia",45.544991,9.5294004,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Burum, Yemen",48.79005,14.42198,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Busia, Kenya",34.19307258,0.385691642,"state/province","insufficient geographical accuracy","transit","","people","","yes",1,1
+"Somalia","Buur Gaabo, Somalia",41.8349802,-1.2156062,"locality","single-flow site","supply","","other","charcoal","yes",1,1
+"Somalia","Castelverde, Libya",13.71467,32.74506,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Chabahar, Iran",60.643,25.2919,"locality","single-flow site","transit","Iranian nationals","weapons","heavy weaponry","yes",1,1
+"Somalia","Chad",18.67416575,15.37626485,"country","insufficient geographical accuracy","transit","","people","","",,
+"Somalia","Dadaab, Kenya",40.42139404,0.075026951,"state/province","insufficient geographical accuracy","supply","","people","","yes",0,1
+"Somalia","Debdeb, Algeria",9.4184404,29.9671591,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Dhubab, Yemen",43.4108149,12.9430251,"locality","single-flow site","supply","Yemeni nationals","weapons","","yes",1,1
+"Somalia","Djibouti",42.58017759,11.73376365,"country","insufficient geographical accuracy","supply; transit; market","Somali nationals","weapons; people","children slavery; domestic sex trafficking","",,
+"Somalia","Dolow, Somalia",42.07861,4.16639,"locality","single-flow site","transit; market","","weapons","","yes",1,1
+"Somalia","Dubai, United Arab Emirates",55.2926806,25.2674058,"locality","single-flow site","transit; market","Somali nationals","weapons","small arms","",1,1
+"Somalia","Dubai airport, United Arab Emirates",55.36444,25.25278,"locality","single-flow site","transit","","weapons","small arms","no",1,1
+"Somalia","Duqm port, Oman",57.71087,19.66132,"locality","single-flow site","transit","","other","charcoal","yes",1,1
+"Somalia","Duqm, Oman",57.24559328,19.26604604,"state/province","insufficient geographical accuracy","transit","","other","charcoal","yes",1,1
+"Somalia","Egypt",29.87049486,26.51227349,"country","insufficient geographical accuracy","transit","","people","","",,
+"Somalia","El Dhoofar, Somalia",49.04977495,10.62705663,"locality","single-flow site","transit","","people","","no",0,1
+"Somalia","El Maan, Benadir, Somalia",45.58339635,2.228875402,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Somalia","El Wak, Somalia",41.411,2.656,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",1,1
+"Somalia","Elaio, Somalia",48.8931,11.2438,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Elkere District, Afdere zone, Ethiopia",42.180992,5.2195867,"locality","single-flow site","transit","","weapons","small arms","yes",0,0
+"Somalia","Eritrea",38.86066691,15.36279679,"country","insufficient geographical accuracy","supply; transit","","people","children abduction","",,
+"Somalia","Ethiopia",39.64475013,8.619088938,"country","insufficient geographical accuracy","supply; transit; market","isil Libya; Libyan nationals","drugs; weapons; people; other","khat; small arms; ammunition; wild life","",,
+"Somalia","Farawayne, Somalia",43.67342225,9.333536404,"locality","single-flow site","supply; transit","","people","","yes",1,1
+"Somalia","Florence, Italy",11.2569291,43.7686976,"locality","single-flow site","supply","Somali and Italian nationals","weapons","military vehicles","",0,0
+"Somalia","Galdogob, Somalia",47.22166,7.03917,"state/province","insufficient geographical accuracy","transit; market","","drugs; weapons","khat","yes",1,1
+"Somalia","Galkayo, Somalia",47.43083,6.76972,"locality","trafficking hub","transit; market","","drugs; weapons","khat","no",0,1
+"Somalia","Galmudug, Somalia",48,6,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",0,1
+"Somalia","Garissa, Kenya",39.652735,-0.4459246,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Garowe, Somalia",48.48284,8.40207,"locality","trafficking hub","transit; market","","drugs; weapons","khat","no",1,1
+"Somalia","Ghadamis, Libya",9.4938876,30.1321181,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Gobwen (Goobweyn), Lower Juba, Somalia",42.60241,-0.24913,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Somalia","Goraya-Cowl, Somalia",43.2379829,9.8670358,"locality","single-flow site","supply; transit","","people","","yes",1,1
+"Somalia","Greece",22,39,"country","insufficient geographical accuracy","market","","people","","",,
+"Somalia","Guangzhou, Guangdong, China",113.25,23.11667,"locality","single-flow site","supply","Norwegian national","weapons","small arms","no",1,1
+"Somalia","Guumays, Somalia",46.83333,8.86667,"locality","single-flow site","transit","","people","","no",0,1
+"Somalia","Hadado, Kenya",39.28392,1.47355,"locality","single-flow site","transit","Somali and Kenyan nationals","weapons","","no",0,0
+"Somalia","Hadramawt, Yemen",48.67642832,16.26224162,"state/province","insufficient geographical accuracy","transit; market","","weapons","","yes",,
+"Somalia","Hamriyah port, Dubai, United Arab Emirates",55.33447,25.2993184,"locality","single-flow site","market","","other","charcoal","yes",1,1
+"Somalia","Harar, Ethiopia",42.112858,9.310293,"locality","single-flow site","transit","","drugs","khat","yes",0,0
+"Somalia","Hargeisa Airport, Somalia",44.0833722,9.5178243,"locality","single-flow site","transit","","weapons","small arms","no",1,1
+"Somalia","Hargeisa, Somalia",44.063606,9.5640624,"locality","trafficking hub","supply; transit","","drugs; people","khat","no",0,1
+"Somalia","Hobyo, Galmudug, Somalia",48.5220435,5.3501566,"locality","trafficking hub","transit; market","al-Shabaab","drugs; weapons","heroin","yes",1,1
+"Somalia","Hudun, Somalia",47.47764,9.1549,"locality","single-flow site","transit; market","","weapons","","no",0,0
+"Somalia","Iran",54.30591026,32.55801995,"country","insufficient geographical accuracy","supply; transit","Yemeni and Somali nationals","drugs; weapons; other","chemical fertilizer; small arms; heroin","",,
+"Somalia","Isiolo, Kenya",38.53954044,1.009414835,"state/province","insufficient geographical accuracy","transit","","weapons; people","","no",0,0
+"Somalia","Italy",12.83333,42.83333,"country","insufficient geographical accuracy","market","","people","","",,
+"Somalia","Jizan, Saudi Arabia",42.55111,16.88917,"locality","single-flow site","market","","people","","yes",1,1
+"Somalia","Johannesburg, South Africa",28.045488,-26.201452,"locality","single-flow site","supply","","drugs","heroin","",0,0
+"Somalia","Kakuma, Kenya",34.8710123,3.7046995,"locality","single-flow site","supply","","people","","yes",1,1
+"Somalia","Kampala, Uganda",32.5781139,0.3156879,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Karamoja, Uganda",34.118507,2.998697,"locality","single-flow site","market","","weapons","","",1,1
+"Somalia","Kenya",37.88969855,0.528430658,"country","insufficient geographical accuracy","supply; transit; market","al-Shabaab","drugs; weapons; people; other","khat; women; wild life; heroin","",,
+"Somalia","Khawr al -Zubayr port, Iraq",48.01224,29.99458,"locality","single-flow site","transit; market","","other","charcoal","yes",1,1
+"Somalia","Khora, Somalia",48.19773834,11.1613801,"locality","single-flow site","transit","Yemeni nationals","weapons","","yes",0,1
+"Somalia","Khums, Libya",14.26191,32.64861,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Khyber Pakhtunkhwa, Pakistan",72.08946893,34.48687376,"state/province","insufficient geographical accuracy","supply","African drug networks","drugs","heroin","no",0,1
+"Somalia","Kish, Iran",54.01944,26.55778,"locality","single-flow site","transit","","other","charcoal","yes",1,1
+"Somalia","Kismayo, Somalia",42.5451601,-0.3627067,"locality","trafficking hub","supply; transit; market","Sudanese nationals","drugs; weapons; other","heroin; charcoal; small arms","yes",1,1
+"Somalia","Konarak, Iran",60.3947487,25.3607502,"locality","trafficking hub","supply; transit","Iranian nationals","weapons","heavy weaponry; military equipment","yes",1,1
+"Somalia","Lamu, Kenya",40.78891086,-2.047518983,"state/province","insufficient geographical accuracy","supply; transit","","drugs; weapons","khat; explosives","yes",1,1
+"Somalia","Las Anod, Somalia",47.35971,8.47738,"locality","single-flow site","transit","","people","","no",0,1
+"Somalia","Las Qoray, Somalia",48.1967,11.1595,"locality","single-flow site","transit; market","","weapons","","yes",1,1
+"Somalia","Libya",18.03081915,27.04182158,"country","insufficient geographical accuracy","transit; market","","people","","",,
+"Somalia","Lowyaddo, Somalia",43.258753,11.45554,"locality","single-flow site","supply; transit","","people","","yes",0,0
+"Somalia","Mandera, Kenya",40.69402909,3.370055804,"state/province","insufficient geographical accuracy","transit","Somali and Kenyan nationals","weapons","","yes",0,1
+"Somalia","Mareero, Somalia",49.3,11.33333,"locality","trafficking hub","transit; market","al-Shabaab","weapons; people","small arms; ammunition","yes",0,1
+"Somalia","Marib, Yemen",45.3347547,15.4769914,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Marsabit, Kenya",37.57084879,2.980491275,"state/province","insufficient geographical accuracy","transit","","weapons","","no",0,1
+"Somalia","Massawa Port, Eritrea",39.446883,15.612685,"locality","single-flow site","transit","Sudanese nationals","weapons","small arms","yes",1,1
+"Somalia","Maydh, Somalia",47.2403,11.2211,"locality","single-flow site","transit; market","","weapons","","yes",1,1
+"Somalia","Meru, Kenya",37.76459085,0.166838927,"state/province","insufficient geographical accuracy","supply","Somali nationals","drugs","khat","no",0,0
+"Somalia","Mogadishu Airport, Somalia",45.303255299999996,2.0167366,"locality","single-flow site","transit; market","","drugs","khat","no",1,1
+"Somalia","Mogadishu Port, Somalia",45.3223968,2.0500322,"locality","single-flow site","transit","","weapons","military equipment","yes",1,1
+"Somalia","Mombasa, Kenya",39.663945,-4.0574645,"locality","single-flow site","transit; market","","people","","yes",1,1
+"Somalia","Mwingi, Kenya",38.0587051,-0.933549,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Nairobi, Kenya",36.8200253,-1.2857857,"locality","single-flow site","transit; market","","people","","no",0,0
+"Somalia","Najran, Saudi Arabia",44.12766,17.49326,"locality","single-flow site","market","","people","","yes",1,1
+"Somalia","Niger",9.401672665,17.42088083,"country","insufficient geographical accuracy","transit","","people","","",,
+"Somalia","Ningbo, China",121.54945,29.87819,"locality","single-flow site","supply; transit","al-Shabaab","weapons","military equipment","yes",1,1
+"Somalia","Nishtun Port, Yemen",52.18417,15.82389,"locality","single-flow site","supply; transit","","weapons","","yes",1,1
+"Somalia","Ogaden, Ethiopia",44,8,"state/province","insufficient geographical accuracy","transit","","weapons","","",0,0
+"Somalia","Oog, Somalia",46.6188237,8.9349861,"locality","single-flow site","transit","","people","","no",0,1
+"Somalia","Pakistan",70.21010364,30.314283,"country","insufficient geographical accuracy","transit","","drugs","heroin","",,
+"Somalia","Puntland, Somalia",49,9,"state/province","insufficient geographical accuracy","supply; transit; market","al-Shabaab; isil Somalia","drugs; weapons","heavy weaponry; heroin; ammunition","no",1,1
+"Somalia","Qandala, Somalia",49.8727175,11.4714061,"locality","single-flow site; route location","transit; market","Yemeni nationals; isis Somalia","weapons","small arms","yes",1,1
+"Somalia","Qeshm, Iran",56.2691,26.9492,"locality","single-flow site","transit","","other","charcoal","yes",1,1
+"Somalia","Ras Afun, Somalia",51.41408,10.44358,"locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Somalia","Ras Asir, Somalia",51.2868,11.834,"locality","trafficking hub; route location","transit","Yemeni nationals","drugs; weapons","heroin","yes",1,1
+"Somalia","Ras Kamboni, Somalia",41.59188,-1.64064,"locality","trafficking hub","transit; market","","drugs; weapons","khat; explosives","yes",1,1
+"Somalia","Ras al-Jdir, Libya",11.56755,33.1485,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Russia",96.80537153,61.98952618,"country","insufficient geographical accuracy","supply","","weapons","heavy weaponry","",,
+"Somalia","Sa'dah, Yemen",43.760857,16.939651,"locality","single-flow site","supply; transit; market","","people","","yes",1,1
+"Somalia","Sabratah, Libya",12.48845,32.79335,"locality","single-flow site","transit","","people","children abduction","yes",1,1
+"Somalia","Salalah Port, Oman",53.99825629,16.94684835,"locality","route location","transit","","other","charcoal","yes",1,1
+"Somalia","Samburu, Kenya",37.1183713,1.318064167,"state/province","insufficient geographical accuracy","transit","","people","","no",0,0
+"Somalia","Saudi Arabia",44.54882706,24.12136953,"country","insufficient geographical accuracy","market","","people","children","",,
+"Somalia","Shabwa, Yemen",47,15,"state/province","insufficient geographical accuracy","transit; market","","people","","yes",0,0
+"Somalia","Shimbiro, Somalia",49.33732218,11.33165038,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Shinas port, Oman",56.4541295,24.7753273,"locality","single-flow site","transit","","other","charcoal","yes",1,1
+"Somalia","Shoqra, Yemen",45.69709,13.35677,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Somalia",46.203105,4.404616061,"country","insufficient geographical accuracy","supply; transit; market","Somali nationals; Libyan nationals; Kenyan nationals; al-Shabaab; isis Somalia; Iranian nationals; Pakistani nationals","drugs; weapons; people; other","small arms; ammunition; heavy weaponry; children slavery; domestic sex trafficking; charcoal; heroin; wild life; military equipment","",,
+"Somalia","Somaliland, Somalia",46,9,"state/province","insufficient geographical accuracy","supply; transit; market","Somali nationals","drugs; people; other","wild life; khat","no",0,1
+"Somalia","South Africa",25.08504994,-28.99718229,"country","insufficient geographical accuracy","market","","people","","",,
+"Somalia","South Sudan",30.34376567,7.263460914,"country","insufficient geographical accuracy","transit; market","","weapons; people","","",,
+"Somalia","Sudan",30.00918912,16.05325413,"country","insufficient geographical accuracy","supply; transit","","people","","",,
+"Somalia","Taiz, Yemen",44.02091,13.57952,"locality","single-flow site","supply","Somali nationals","drugs","khat","no",0,1
+"Somalia","Tanzania",34.99532271,-6.438400133,"country","insufficient geographical accuracy","transit; market","","people","","",,
+"Somalia","Tarhunah, Libya",13.6358242,32.434263,"locality","single-flow site","transit","","people","","no",1,1
+"Somalia","Tazirbu, Libya",21.13063,25.70996,"locality","single-flow site","transit","","people","","no",0,0
+"Somalia","Tebessa, Algeria",8.1205872,35.4051591,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Tog Wajaale, Ethiopia",43.3338996,9.5961391,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Tog Wajaale, Somaliland, Somalia",43.3358565,9.6008406,"locality","trafficking hub","transit; market","","drugs; people","khat","yes",1,1
+"Somalia","Tripoli, Libya",13.1730786,32.8922194,"locality","single-flow site","transit","Libyan nationals; Libyan armed groups","people","","yes",1,1
+"Somalia","Tubruq, Libya",23.9516188,32.0791772,"locality","single-flow site","transit","al-houbani network; al-katani network","people","","yes",1,1
+"Somalia","Turkana, Kenya",35.4496031,3.18663611,"state/province","insufficient geographical accuracy","transit","","people","","yes",0,1
+"Somalia","Turkey",35.14228627,39.06625065,"country","insufficient geographical accuracy","supply; transit","Sudanese nationals","weapons; people","small arms","",,
+"Somalia","United Arab Emirates",54.32685818,23.91486962,"country","insufficient geographical accuracy","market","","people; other","children slavery; charcoal","",,
+"Somalia","Wajir, Kenya",40.01714768,1.75504011,"state/province","insufficient geographical accuracy","transit","Somali and Kenyan nationals","weapons","","yes",0,0
+"Somalia","Wardheer, Ethiopia",45.3434666,6.9734989,"locality","single-flow site","supply","","drugs","khat","no",0,0
+"Somalia","Western Cape, South Africa",20.66961198,-33.05870791,"state/province","insufficient geographical accuracy","supply","","drugs","heroin","",0,0
+"Somalia","Yemen",47.59395263,15.90520599,"country","insufficient geographical accuracy","supply; transit; market","Yemeni nationals; Islamic state of Yemen","weapons; people; other","small arms; ammunition; heavy weaponry; children slavery; domestic sex trafficking; charcoal; heroin; wild life; military equipment","",,
+"Somalia","Zawiyah, Libya",12.725961,32.7593551,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Zliten, Libya",14.56874,32.46739,"locality","single-flow site","transit","","people","","yes",1,1
+"Somalia","Zuwara, Libya",12.1009076,32.9300676,"locality","single-flow site","transit","","people","","yes",1,1
