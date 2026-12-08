@@ -1,0 +1,50 @@
+# GeoDIF – XCEPT web maps
+
+Interactive maps of illicit flows and security in conflict-affected borderlands
+(Global Security Programme, Pembroke College, University of Oxford; XCEPT).
+Built with MapLibre GL JS (open source), served by GitHub Pages.
+
+## Layout
+
+```
+index.html                 landing page: one card per country
+
+Somalia/
+    index.html             the country page (cover, text, the maps in frames)
+    cover.jpeg             cover photo (to add)
+    data/                  the country's tables (.csv) and the .geojson files made from them
+                           (outline.geojson = Somalia's outer border, Natural Earth Somalia + Somaliland merged)
+    map1/, map2/           one folder per map, each with its own index.html
+                           (Somalia has no seizure or socioeconomic data, so only maps 1 and 2:
+                            global connections, and types of illicit flows with UCDP conflict)
+
+shared/                    used by every single country:
+  basemap/                 world countries and place names (Natural Earth)
+  conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
+  fonts/                   label fonts for the maps
+  images/                  logos (oxenLogos.png)
+  js/info.js               hover-box text
+  vendor/                  MapLibre GL JS
+scripts/
+  make_map_data.py              tables -> .geojson, for any country
+  download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
+```
+
+Addresses: `global-security-programme.github.io/GeoDIF_XCEPT/<Country>/`, and each map on its own at
+`…/<Country>/map1/`.
+
+## Updating a country's data
+
+Replace the tables in `<Country>/data/`, then from the repo root:
+
+```
+python scripts/make_map_data.py <Country>      # e.g. Somalia
+```
+
+## Adding a country
+
+1. Copy `Somalia/` to `<NewCountry>/` and put the new tables and cover photo in it.
+2. Add the table names to `COUNTRIES` at the top of `scripts/make_map_data.py` and run it.
+3. In each map's `index.html`, change the country settings (country outline, start view).
+4. In `<NewCountry>/index.html`, change the country name and text.
+5. Add a card to the landing page `index.html`.

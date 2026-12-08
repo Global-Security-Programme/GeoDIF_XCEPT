@@ -1,0 +1,147 @@
+"""
+Turn a country's three GeoDIF tables into the GeoJSON files its maps read.
+
+  <connections table> -> connections_unique.geojson   (flows: maps 1-5)
+  <locations table>   -> locations.geojson            (locations: maps 2, 5)
+  <seizures table>    -> seizures.geojson             (seizures: maps 3-5; optional)
+
+Every column is kept for the hover boxes, with the spreadsheet's own column
+names, except the coordinates (they become the position on the map).
+Two extra fields, for the maps only (not shown in the hover boxes):
+  "_type" = the flow type in lower case: the maps colour by it.
+  "_loc"  = the location type reduced to one of three, for the dot size:
+            "trafficking hub", "insufficient geographical accuracy" or "single-flow site"
+            (cells like "trafficking hub; route location" count as a hub).
+
+Run from the repo root, naming the country folder:
+    python scripts/make_map_data.py Somalia
+Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
+
+To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
+"""
+import csv
+import json
+import sys
+
+# I. Countries: the three input tables of each (.csv or .xlsx) ---------------
+COUNTRIES = {
+    "Somalia":   {"connections": "somalia_map_unique_connections.csv",
+                  "locations":   "somalia_map_locations.csv"},      # no seizures table for Somalia
+}
+
+# II. Helpers ----------------------------------------------------------------
+def read_csv(path):
+    """CSV as a list of dicts. Works for UTF-8 files and for Excel's Windows encoding."""
+    raw = open(path, "rb").read()
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw.decode("cp1252")
+    rows = [r for r in csv.DictReader(text.splitlines()) if any((v or "").strip() for v in r.values())]
+    return [{column_name(k): v for k, v in r.items() if column_name(k)} for r in rows]
+
+def column_name(name):
+    """Column name as the maps expect it. Tables saved from R (write.csv) write
+    "Location.type" for "Location type" and add an unnamed row-number column:
+    dots become spaces, and the unnamed column is dropped (empty name)."""
+    return (name or "").strip().replace(".", " ")
+
+def read_xlsx(path):
+    """First sheet as a list of dicts, skipping empty rows."""
+    import openpyxl
+    ws = openpyxl.load_workbook(path, read_only=True, data_only=True).active
+    rows = [r for r in ws.iter_rows(values_only=True) if any(v not in (None, "") for v in r)]
+    header = [str(h).strip() for h in rows[0]]
+    return [dict(zip(header, r)) for r in rows[1:]]
+
+def read_table(path):
+    return read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
+
+YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border"}
+
+def clean(col, value):
+    """Text for the hover box: no hard spaces, 0/1 shown as No/Yes, empty or R's "NA" -> ''."""
+    if value is None:
+        return ""
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    value = str(value).replace("\xa0", " ").strip()
+    if value == "NA":
+        return ""
+    if col in YES_NO_COLUMNS and value in ("0", "1"):
+        return "Yes" if value == "1" else "No"
+    return value
+
+def number(value):
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+def get(row, name):
+    """Column value, ignoring upper/lower case in the column name
+    (Colombia writes from_latitude and From_longitude, Costa Rica From_latitude)."""
+    for k, v in row.items():
+        if k.lower() == name.lower():
+            return v
+    return None
+
+def write(features, path):
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"type": "FeatureCollection", "features": features}, f, ensure_ascii=False)
+    print(f"{len(features):4d} features -> {path}")
+
+def location_class(value):
+    """One of three location classes from a "Location type" cell that may list several."""
+    v = value.lower()
+    if "trafficking hub" in v:
+        return "trafficking hub"
+    if "insufficient geographical accuracy" in v:
+        return "insufficient geographical accuracy"
+    return "single-flow site"
+
+# III. Points: locations and seizures ----------------------------------------
+def points(src, out):
+    features, skipped = [], []
+    for row in read_table(src):
+        lon, lat = number(get(row, "longitude")), number(get(row, "latitude"))
+        if None in (lon, lat):
+            skipped.append(row); continue
+        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in ("longitude", "latitude")}
+        props["_type"] = props.get("Illicit flow type", "").lower()
+        props["_loc"] = location_class(props.get("Location type", ""))
+        features.append({"type": "Feature", "properties": props,
+                         "geometry": {"type": "Point", "coordinates": [lon, lat]}})
+    write(features, out)
+    if skipped:
+        print("     skipped (no coordinates):", [clean("", next(iter(r.values()))) for r in skipped])
+
+# IV. Lines: connections -------------------------------------------------------
+COORDS = ("from_latitude", "from_longitude", "to_latitude", "to_longitude")
+
+def connections(src, out):
+    features, skipped = [], []
+    for row in read_table(src):
+        a = (number(get(row, "From_longitude")), number(get(row, "From_latitude")))
+        b = (number(get(row, "To_longitude")), number(get(row, "To_latitude")))
+        if None in a or None in b:
+            skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
+        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
+        props["_type"] = props["Illicit flow type"].lower()
+        features.append({"type": "Feature", "properties": props,
+                         "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
+    write(features, out)
+    if skipped:
+        print("     skipped (missing coordinates):", "; ".join(skipped))
+
+# V. Run ----------------------------------------------------------------------
+if __name__ == "__main__":
+    if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
+        sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
+    country = sys.argv[1]
+    files = COUNTRIES[country]
+    data = f"{country}/data/"
+    connections(data + files["connections"], data + "connections_unique.geojson")
+    points(data + files["locations"], data + "locations.geojson")
+    if "seizures" in files:                      # optional: not every country has seizure data
+        points(data + files["seizures"], data + "seizures.geojson")
