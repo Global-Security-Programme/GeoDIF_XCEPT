@@ -12,9 +12,9 @@ Two extra fields, for the maps only (not shown in the hover boxes):
   "_loc"  = the location type reduced to one of three, for the dot size:
             "trafficking hub", "insufficient geographical accuracy" or "single-flow site"
             (cells like "trafficking hub; route location" count as a hub).
-  "_level" (flows only) = "national" if BOTH ends of the flow are locations with
-            "insufficient geographical accuracy" in the locations table, otherwise
-            "subnational" (two precise places, or one precise place and one imprecise).
+  "_level" (flows only) = "national" if BOTH ends of the flow are locations whose
+            "Geographic level" is "country" in the locations table, otherwise
+            "subnational" (at least one end at state/province or locality level).
             The ends are found by name: "From"/"To" = "Location" (case and spaces ignored).
 
 Run from the repo root, naming the country folder:
@@ -129,10 +129,10 @@ def name_key(value):
     return " ".join(clean("", value).lower().split())
 
 def approx_places(locations_src):
-    """Names of all locations whose type is "insufficient geographical accuracy",
+    """Names of all country-level locations ("Geographic level" = country),
     and the names of all locations (to spot From/To names missing from the table)."""
     rows = read_table(locations_src)
-    approx = {name_key(r.get("Location")) for r in rows if location_class(clean("", r.get("Location type"))) == APPROX}
+    approx = {name_key(r.get("Location")) for r in rows if clean("", r.get("Geographic level")).lower() == "country"}
     every = {name_key(r.get("Location")) for r in rows}
     return approx, every
 
