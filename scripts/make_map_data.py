@@ -12,6 +12,10 @@ Two extra fields, for the maps only (not shown in the hover boxes):
   "_loc"  = the location type reduced to one of three, for the dot size:
             "trafficking hub", "insufficient geographical accuracy" or "single-flow site"
             (cells like "trafficking hub; route location" count as a hub).
+  "_level" (flows only) = "national" if BOTH ends of the flow are locations with
+            "insufficient geographical accuracy" in the locations table, otherwise
+            "subnational" (two precise places, or one precise place and one imprecise).
+            The ends are found by name: "From"/"To" = "Location" (case and spaces ignored).
 
 Run from the repo root, naming the country folder:
     python scripts/make_map_data.py Somalia
@@ -118,9 +122,22 @@ def points(src, out):
 
 # IV. Lines: connections -------------------------------------------------------
 COORDS = ("from_latitude", "from_longitude", "to_latitude", "to_longitude")
+APPROX = "insufficient geographical accuracy"
 
-def connections(src, out):
-    features, skipped = [], []
+def name_key(value):
+    """Place name for matching From/To with Location: lower case, single spaces."""
+    return " ".join(clean("", value).lower().split())
+
+def approx_places(locations_src):
+    """Names of all locations whose type is "insufficient geographical accuracy",
+    and the names of all locations (to spot From/To names missing from the table)."""
+    rows = read_table(locations_src)
+    approx = {name_key(r.get("Location")) for r in rows if location_class(clean("", r.get("Location type"))) == APPROX}
+    every = {name_key(r.get("Location")) for r in rows}
+    return approx, every
+
+def connections(src, out, approx=frozenset(), every=None):
+    features, skipped, missing = [], [], set()
     for row in read_table(src):
         a = (number(get(row, "From_longitude")), number(get(row, "From_latitude")))
         b = (number(get(row, "To_longitude")), number(get(row, "To_latitude")))
@@ -128,9 +145,17 @@ def connections(src, out):
             skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
         props["_type"] = props["Illicit flow type"].lower()
+        ends = [name_key(props["From"]), name_key(props["To"])]
+        props["_level"] = "national" if all(e in approx for e in ends) else "subnational"
+        if every is not None:
+            missing.update(props[k] for k, e in zip(("From", "To"), ends) if e not in every)
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "LineString", "coordinates": [list(a), list(b)]}})
     write(features, out)
+    levels = [f["properties"]["_level"] for f in features]
+    print(f"     national: {levels.count('national')}, subnational: {levels.count('subnational')}")
+    if missing:
+        print("     WARNING - not in the locations table (counted as subnational):", "; ".join(sorted(missing)))
     if skipped:
         print("     skipped (missing coordinates):", "; ".join(skipped))
 
@@ -141,7 +166,8 @@ if __name__ == "__main__":
     country = sys.argv[1]
     files = COUNTRIES[country]
     data = f"{country}/data/"
-    connections(data + files["connections"], data + "connections_unique.geojson")
+    approx, every = approx_places(data + files["locations"])
+    connections(data + files["connections"], data + "connections_unique.geojson", approx, every)
     points(data + files["locations"], data + "locations.geojson")
     if "seizures" in files:                      # optional: not every country has seizure data
         points(data + files["seizures"], data + "seizures.geojson")
