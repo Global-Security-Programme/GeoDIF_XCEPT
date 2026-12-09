@@ -22,7 +22,7 @@ shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
   conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
   fonts/                   label fonts for the maps
-  images/                  logos (oxenLogos.png)
+  images/                  logos (oxenXceptLogos.png)
   js/info.js               hover-box text
   vendor/                  MapLibre GL JS
 scripts/
