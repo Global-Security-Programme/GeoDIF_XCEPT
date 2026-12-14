@@ -9,6 +9,10 @@ Built with MapLibre GL JS (open source), served by GitHub Pages.
 ```
 index.html                 landing page: one card per country
 
+Colombia/                  same layout as Somalia (maps 1 and 2); tables are the two
+                           "... XCEPT.xlsx" files, outline.geojson = Natural Earth Colombia
+                           (no cover.jpeg yet: the cover shows dark grey until one is added)
+
 Somalia/
     index.html             the country page (cover, text, the maps in frames)
     cover.jpeg             cover photo (to add)

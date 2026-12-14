@@ -31,7 +31,23 @@ import sys
 COUNTRIES = {
     "Somalia":   {"connections": "somalia_map_unique_connections.csv",
                   "locations":   "somalia_map_locations.csv"},      # no seizures table for Somalia
+    # Colombia's tables use other column names: "rename" maps them to the names above
+    # (upper/lower case ignored). They have no "Geographic level" column, so a location
+    # whose name has no comma ("Brazil", "Central America") counts as country level:
+    # see "level_from_name".
+    "Colombia":  {"connections": "Colombia Unique Connections XCEPT.xlsx",
+                  "locations":   "Colombia Locations XCEPT.xlsx",
+                  "rename": {"case": "Case", "location": "Location", "lat": "latitude", "lon": "longitude",
+                             "illicit flow type": "Illicit flow type",
+                             "within 50km of a border": "Within 50 km of a border",
+                             "within 100km of a border": "Within 100 km of a border",
+                             "from_lat": "from_latitude", "from_lon": "From_longitude",
+                             "to_lat": "to_latitude", "to_lon": "to_longitude",
+                             "flow_specific": "Illicit flow description"},
+                  "level_from_name": True},
 }
+RENAME = {}              # column names of the country being run (set in V. Run)
+LEVEL_FROM_NAME = False
 
 # II. Helpers ----------------------------------------------------------------
 def read_csv(path):
@@ -59,7 +75,21 @@ def read_xlsx(path):
     return [dict(zip(header, r)) for r in rows[1:]]
 
 def read_table(path):
-    return read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
+    rows = read_csv(path) if path.lower().endswith(".csv") else read_xlsx(path)
+    return [{RENAME.get(k.lower(), k): v for k, v in r.items()} for r in rows]
+
+def fix_text(text):
+    """Repair accents garbled by a wrong encoding: "CuraÃ§ao" -> "Curaçao", "â€“" -> "–"."""
+    if "Ã" in text or "â€" in text:
+        try:
+            return text.encode("cp1252").decode("utf-8")
+        except (UnicodeEncodeError, UnicodeDecodeError):
+            pass
+    return text
+
+def is_country_level(name):
+    """Without a "Geographic level" column: a name with no comma is a country or a region."""
+    return "," not in clean("", name)
 
 YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border"}
 
@@ -69,11 +99,13 @@ def clean(col, value):
         return ""
     if isinstance(value, float) and value.is_integer():
         value = int(value)
-    value = str(value).replace("\xa0", " ").strip()
+    value = fix_text(str(value).replace("\xa0", " ").strip())
     if value == "NA":
         return ""
     if col in YES_NO_COLUMNS and value in ("0", "1"):
         return "Yes" if value == "1" else "No"
+    if col in YES_NO_COLUMNS and value.lower() in ("yes", "no"):
+        return value.capitalize()
     return value
 
 def number(value):
@@ -114,6 +146,8 @@ def points(src, out):
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in ("longitude", "latitude")}
         props["_type"] = props.get("Illicit flow type", "").lower()
         props["_loc"] = location_class(props.get("Location type", ""))
+        if LEVEL_FROM_NAME and is_country_level(props.get("Location", "")):
+            props["_loc"] = APPROX                     # drawn as a star, like Somalia's country-level places
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "Point", "coordinates": [lon, lat]}})
     write(features, out)
@@ -132,7 +166,10 @@ def approx_places(locations_src):
     """Names of all country-level locations ("Geographic level" = country),
     and the names of all locations (to spot From/To names missing from the table)."""
     rows = read_table(locations_src)
-    approx = {name_key(r.get("Location")) for r in rows if clean("", r.get("Geographic level")).lower() == "country"}
+    if LEVEL_FROM_NAME:
+        approx = {name_key(r.get("Location")) for r in rows if is_country_level(r.get("Location"))}
+    else:
+        approx = {name_key(r.get("Location")) for r in rows if clean("", r.get("Geographic level")).lower() == "country"}
     every = {name_key(r.get("Location")) for r in rows}
     return approx, every
 
@@ -142,7 +179,7 @@ def connections(src, out, approx=frozenset(), every=None):
         a = (number(get(row, "From_longitude")), number(get(row, "From_latitude")))
         b = (number(get(row, "To_longitude")), number(get(row, "To_latitude")))
         if None in a or None in b:
-            skipped.append(f'{clean("", row["From"])} -> {clean("", row["To"])}'); continue
+            skipped.append(f'{clean("", row.get("From"))} -> {clean("", row.get("To")) or "(no To)"}'); continue
         props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
         props["_type"] = props["Illicit flow type"].lower()
         ends = [name_key(props["From"]), name_key(props["To"])]
@@ -165,6 +202,8 @@ if __name__ == "__main__":
         sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
     country = sys.argv[1]
     files = COUNTRIES[country]
+    RENAME = {k.lower(): v for k, v in files.get("rename", {}).items()}
+    LEVEL_FROM_NAME = files.get("level_from_name", False)
     data = f"{country}/data/"
     approx, every = approx_places(data + files["locations"])
     connections(data + files["connections"], data + "connections_unique.geojson", approx, every)
