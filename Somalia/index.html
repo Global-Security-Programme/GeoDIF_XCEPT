@@ -172,9 +172,27 @@ p{margin:0 0 1em}
   .mobile-media iframe{width:100%;height:100%;border:0}
 }
 @media (min-width: 861px){ .mobile-media{display:none} }
+
+/* =========================================================
+   "OPEN FULL SCREEN" — only when the page sits inside another site's frame
+   (the "embedded" class is set by the small script at the top of <body>)
+   ========================================================= */
+.fullscreen-btn{display:none}
+html.embedded .fullscreen-btn{
+  display:inline-block;margin-left:auto;flex:none;padding:7px 14px;
+  color:#fff;font-size:.9rem;font-weight:500;white-space:nowrap;text-decoration:none;
+  border:1px solid rgba(255,255,255,.55);border-radius:4px;
+}
+html.embedded .fullscreen-btn:hover{background:#f2f2f2;color:#002147;border-color:#f2f2f2}
+@media (max-width: 860px){ html.embedded .fullscreen-btn{padding:5px 9px;font-size:.78rem} }
 </style>
 </head>
 <body>
+<script>
+  /* Inside another site's frame (e.g. the GSP website)? Then show the "Open full screen" button. */
+  try { if (window.self !== window.top) document.documentElement.classList.add("embedded"); }
+  catch (e) { document.documentElement.classList.add("embedded"); }
+</script>
 
 <!-- ===================== HEADER ===================== -->
 <header class="site-header">
@@ -183,6 +201,8 @@ p{margin:0 0 1em}
          alt="University of Oxford · Pembroke College · Global Security Programme · XCEPT – Cross-Border Conflict Evidence, Policy and Trends">
   </a>
   <span class="title">GeoDIF – Somalia</span>
+  <!-- only shown when this page is embedded in another site (e.g. the GSP website) -->
+  <a class="fullscreen-btn" href="./" target="_blank" rel="noopener">Open full screen ↗</a>
 </header>
 
 <!-- ===================== COVER ===================== -->
