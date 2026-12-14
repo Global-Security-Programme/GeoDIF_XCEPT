@@ -18,7 +18,7 @@ Two extra fields, for the maps only (not shown in the hover boxes):
             The ends are found by name: "From"/"To" = "Location" (case and spaces ignored).
 
 Run from the repo root, naming the country folder:
-    python scripts/make_map_data.py Somalia
+    python scripts/make_map_data.py Somalia      (or Colombia, Myanmar)
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
 To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
@@ -44,6 +44,33 @@ COUNTRIES = {
                              "from_lat": "from_latitude", "from_lon": "From_longitude",
                              "to_lat": "to_latitude", "to_lon": "to_longitude",
                              "flow_specific": "Illicit flow description"},
+                  "level_from_name": True},
+    # Myanmar (Golden Triangle case): the "...-unique-all-info" tables, with their own column
+    # names, renamed to the ones above. No "Geographic level" column either (see Colombia).
+    # Location categories: "trafficking hub" -> dot; "trafficking location" and empty -> "X";
+    # country/region names (no comma) -> star, not drawn.
+    # Rows with an empty From or To (one-ended records) have no line and are skipped.
+    "Myanmar":   {"connections": "myanmar_map_unique_connections.csv",
+                  "locations":   "myanmar_map_locations.csv",
+                  "rename": {"case": "Case", "flow_type": "Illicit flow type",
+                             "flow_specific": "Illicit flow description",
+                             "transportation_mode": "Mode of transport",
+                             "transportation_specific": "Means of transport",
+                             "from_location": "From", "from_lat": "from_latitude", "from_lon": "From_longitude",
+                             "from_location_category": "From location type",
+                             "from_location_role": "From role in illicit flows",
+                             "from_border_proximity_50km": "From within 50 km of a border",
+                             "from_border_proximity_100km": "From within 100 km of a border",
+                             "to_location": "To", "to_lat": "to_latitude", "to_lon": "to_longitude",
+                             "to_location_category": "To location type",
+                             "to_location_role": "To role in illicit flows",
+                             "to_border_proximity_50km": "To within 50 km of a border",
+                             "to_border_proximity_100km": "To within 100 km of a border",
+                             "location": "Location", "lat": "latitude", "lon": "longitude",
+                             "location_category": "Location type",
+                             "location_role": "Role in illicit flows",
+                             "border_proximity_50km": "Within 50 km of a border",
+                             "border_proximity_100km": "Within 100 km of a border"},
                   "level_from_name": True},
 }
 RENAME = {}              # column names of the country being run (set in V. Run)
@@ -91,7 +118,9 @@ def is_country_level(name):
     """Without a "Geographic level" column: a name with no comma is a country or a region."""
     return "," not in clean("", name)
 
-YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border"}
+YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border",
+                  "From within 50 km of a border", "From within 100 km of a border",   # Myanmar
+                  "To within 50 km of a border", "To within 100 km of a border"}
 
 def clean(col, value):
     """Text for the hover box: no hard spaces, 0/1 shown as No/Yes, empty or R's "NA" -> ''."""
@@ -194,7 +223,8 @@ def connections(src, out, approx=frozenset(), every=None):
     if missing:
         print("     WARNING - not in the locations table (counted as subnational):", "; ".join(sorted(missing)))
     if skipped:
-        print("     skipped (missing coordinates):", "; ".join(skipped))
+        print(f"     skipped {len(skipped)} rows (missing coordinates, e.g. no From or no To):",
+              "; ".join(skipped[:10]) + (" ..." if len(skipped) > 10 else ""))
 
 # V. Run ----------------------------------------------------------------------
 if __name__ == "__main__":

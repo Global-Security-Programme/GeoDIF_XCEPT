@@ -11,7 +11,11 @@ index.html                 landing page: one card per country
 
 Colombia/                  same layout as Somalia (maps 1 and 2); tables are the two
                            "... XCEPT.xlsx" files, outline.geojson = Natural Earth Colombia
-                           (no cover.jpeg yet: the cover shows dark grey until one is added)
+
+Myanmar/                   same layout as Somalia (maps 1 and 2; Golden Triangle case);
+                           tables: myanmar_map_unique_connections.csv, myanmar_map_locations.csv
+                           (the "...-unique-all-info" exports, renamed), outline.geojson =
+                           Natural Earth Myanmar; cover.jpeg = Bagan, in black and white
 
 Somalia/
     index.html             the country page (cover, text, the maps in frames)
@@ -42,7 +46,7 @@ Addresses: `global-security-programme.github.io/GeoDIF_XCEPT/<Country>/`, and ea
 Replace the tables in `<Country>/data/`, then from the repo root:
 
 ```
-python scripts/make_map_data.py <Country>      # e.g. Somalia
+python scripts/make_map_data.py <Country>      # Somalia, Colombia or Myanmar
 ```
 
 ## Adding a country
