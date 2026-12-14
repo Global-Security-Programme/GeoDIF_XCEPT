@@ -70,11 +70,11 @@ p{margin:0 0 1em}
   background:#222 url("cover.jpg") center/cover no-repeat;
 }
 /* Colombia: show the whole photo, uncropped (desktop). The cover starts under the header
-   and is exactly as tall as the photo at full width (photo is 2576 x 1717 px).
+   and is exactly as tall as the photo at full width (photo is 2576 x 1238 px: if you change the photo, put its new size here and below).
    On phones the photo still fills the cover, as on the other pages, so the text fits. */
 @media (min-width: 861px){
   .cover{
-    min-height:calc(var(--header-h) + 100vw * 1717 / 2576);
+    min-height:calc(var(--header-h) + 100vw * 1238 / 2576);
     background-position:center var(--header-h);
     background-size:100vw auto;
   }
