@@ -28,14 +28,17 @@ Somalia/
 
 shared/                    used by every single country:
   basemap/                 world countries and place names (Natural Earth)
-  conflict/                UCDP GED 26.1 conflict grid, 2015–2025, worldwide
+  conflict/                UCDP GED 26.1 conflict events, 2015–2025, worldwide (tiles, .pmtiles)
   fonts/                   label fonts for the maps
   images/                  logos (oxenXceptLogos.png)
   js/info.js               hover-box text
-  vendor/                  MapLibre GL JS
+  js/conflict-layer.js     conflict heatmap of every event (maps 2 and 5)
+  vendor/                  MapLibre GL JS, PMTiles reader
 scripts/
   make_map_data.py              tables -> .geojson, for any country
-  download_ucdp_ged.R           builds shared/conflict/ucdp_grid_2015_2025.geojson
+  download_ucdp_ged.R           downloads UCDP GED 26.1 and keeps 2015–2025
+  make_ucdp_events.R            one row per event -> ucdp_events_2015_2025.csv
+  make_ucdp_tiles.py            csv -> shared/conflict/ucdp_events_2015_2025.pmtiles (needs tippecanoe)
 ```
 
 Addresses: `global-security-programme.github.io/GeoDIF_XCEPT/<Country>/`, and each map on its own at
