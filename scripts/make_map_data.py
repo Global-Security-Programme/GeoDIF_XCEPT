@@ -5,9 +5,14 @@ Turn a country's three GeoDIF tables into the GeoJSON files its maps read.
   <locations table>   -> locations.geojson            (locations: maps 2, 5)
   <seizures table>    -> seizures.geojson             (seizures: maps 3-5; optional)
 
-Every column is kept for the hover boxes, with the spreadsheet's own column
-names, except the coordinates (they become the position on the map).
-Two extra fields, for the maps only (not shown in the hover boxes):
+The hover boxes show the same fields, in the same order, in every country:
+LOCATION_FIELDS and FLOW_FIELDS below. Each country's own column names are
+renamed to these ("rename" in COUNTRIES); a field a country's table does not
+have is left out of its hover boxes (e.g. Actors for Myanmar). Other columns
+(IDs, sources, notes...) are not copied into the map files.
+Values are tidied the same way everywhere: Yes/No, several values separated
+by commas ("drugs, weapons"), accents repaired.
+Extra fields, for the maps only (not shown in the hover boxes):
   "_type" = the flow type in lower case: the maps colour by it.
   "_loc"  = the location type reduced to one of three, for the dot size:
             "trafficking hub", "insufficient geographical accuracy" or "single-flow site"
@@ -18,7 +23,7 @@ Two extra fields, for the maps only (not shown in the hover boxes):
             The ends are found by name: "From"/"To" = "Location" (case and spaces ignored).
 
 Run from the repo root, naming the country folder:
-    python scripts/make_map_data.py Somalia      (or Colombia, Myanmar)
+    python scripts/make_map_data.py Somalia      (or Colombia, Myanmar, Iraq)
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
 To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
@@ -27,7 +32,30 @@ import csv
 import json
 import sys
 
-# I. Countries: the three input tables of each (.csv or .xlsx) ---------------
+# I. What the hover boxes show, in this order, for every country -------------
+LOCATION_FIELDS = ["Case", "Location", "Geographic level", "Location type", "Role in illicit flows",
+                   "Actors", "Illicit flow type", "Illicit flow description",
+                   "Border proximity", "Within 50 km of a border", "Within 100 km of a border"]
+FLOW_FIELDS     = ["Case", "From", "To", "Illicit flow type", "Illicit flow description",
+                   "Mode of transport", "Means of transport"]
+# (Only Somalia's locations table has "Geographic level" and "Illicit flow description".)
+
+# Column names used by the Myanmar and Iraq tables ("...-unique-all-info" format)
+ALL_INFO_NAMES = {"case": "Case", "flow_type": "Illicit flow type",
+                  "flow_specific": "Illicit flow description",
+                  "transportation_mode": "Mode of transport",
+                  "transportation_specific": "Means of transport",
+                  "from_location": "From", "from_lat": "from_latitude", "from_lon": "From_longitude",
+                  "to_location": "To", "to_lat": "to_latitude", "to_lon": "to_longitude",
+                  "location": "Location", "lat": "latitude", "lon": "longitude",
+                  "location_category": "Location type",
+                  "location_role": "Role in illicit flows",
+                  "location_actors": "Actors",
+                  "border_proximity": "Border proximity",
+                  "border_proximity_50km": "Within 50 km of a border",
+                  "border_proximity_100km": "Within 100 km of a border"}
+
+# II. Countries: the input tables of each (.csv or .xlsx) ---------------------
 COUNTRIES = {
     "Somalia":   {"connections": "somalia_map_unique_connections.csv",
                   "locations":   "somalia_map_locations.csv"},      # no seizures table for Somalia
@@ -39,6 +67,8 @@ COUNTRIES = {
                   "locations":   "Colombia Locations XCEPT.xlsx",
                   "rename": {"case": "Case", "location": "Location", "lat": "latitude", "lon": "longitude",
                              "illicit flow type": "Illicit flow type",
+                             "location type": "Location type", "role in illicit flows": "Role in illicit flows",
+                             "border proximity": "Border proximity",
                              "within 50km of a border": "Within 50 km of a border",
                              "within 100km of a border": "Within 100 km of a border",
                              "from_lat": "from_latitude", "from_lon": "From_longitude",
@@ -52,31 +82,19 @@ COUNTRIES = {
     # Rows with an empty From or To (one-ended records) have no line and are skipped.
     "Myanmar":   {"connections": "myanmar_map_unique_connections.csv",
                   "locations":   "myanmar_map_locations.csv",
-                  "rename": {"case": "Case", "flow_type": "Illicit flow type",
-                             "flow_specific": "Illicit flow description",
-                             "transportation_mode": "Mode of transport",
-                             "transportation_specific": "Means of transport",
-                             "from_location": "From", "from_lat": "from_latitude", "from_lon": "From_longitude",
-                             "from_location_category": "From location type",
-                             "from_location_role": "From role in illicit flows",
-                             "from_border_proximity_50km": "From within 50 km of a border",
-                             "from_border_proximity_100km": "From within 100 km of a border",
-                             "to_location": "To", "to_lat": "to_latitude", "to_lon": "to_longitude",
-                             "to_location_category": "To location type",
-                             "to_location_role": "To role in illicit flows",
-                             "to_border_proximity_50km": "To within 50 km of a border",
-                             "to_border_proximity_100km": "To within 100 km of a border",
-                             "location": "Location", "lat": "latitude", "lon": "longitude",
-                             "location_category": "Location type",
-                             "location_role": "Role in illicit flows",
-                             "border_proximity_50km": "Within 50 km of a border",
-                             "border_proximity_100km": "Within 100 km of a border"},
+                  "rename": ALL_INFO_NAMES,
+                  "level_from_name": True},
+    # Iraq ("Middle East" case: Syria, Iraq and their neighbours): same table format as Myanmar.
+    # No "Geographic level" column either (see Colombia).
+    "Iraq":      {"connections": "syria-iraq-connections-unique-all-info-v2-2.xlsx",
+                  "locations":   "syria-iraq-locations-unique-all-info-v2-2.xlsx",
+                  "rename": ALL_INFO_NAMES,
                   "level_from_name": True},
 }
 RENAME = {}              # column names of the country being run (set in V. Run)
 LEVEL_FROM_NAME = False
 
-# II. Helpers ----------------------------------------------------------------
+# III. Helpers ----------------------------------------------------------------
 def read_csv(path):
     """CSV as a list of dicts. Works for UTF-8 files and for Excel's Windows encoding."""
     raw = open(path, "rb").read()
@@ -118,9 +136,7 @@ def is_country_level(name):
     """Without a "Geographic level" column: a name with no comma is a country or a region."""
     return "," not in clean("", name)
 
-YES_NO_COLUMNS = {"Within 50 km of a border", "Within 100 km of a border",
-                  "From within 50 km of a border", "From within 100 km of a border",   # Myanmar
-                  "To within 50 km of a border", "To within 100 km of a border"}
+YES_NO_COLUMNS = {"Border proximity", "Within 50 km of a border", "Within 100 km of a border"}
 
 def clean(col, value):
     """Text for the hover box: no hard spaces, 0/1 shown as No/Yes, empty or R's "NA" -> ''."""
@@ -135,7 +151,7 @@ def clean(col, value):
         return "Yes" if value == "1" else "No"
     if col in YES_NO_COLUMNS and value.lower() in ("yes", "no"):
         return value.capitalize()
-    return value
+    return value.replace("; ", ", ").replace(";", ", ")   # several values: "drugs; weapons" -> "drugs, weapons"
 
 def number(value):
     try:
@@ -165,16 +181,21 @@ def location_class(value):
         return "insufficient geographical accuracy"
     return "single-flow site"
 
-# III. Points: locations and seizures ----------------------------------------
+def shown(row, fields):
+    """The hover-box fields of one row, in the standard order (those the table has)."""
+    have = {k.lower(): k for k in row}
+    return {f: clean(f, row[have[f.lower()]]) for f in fields if f.lower() in have}
+
+# IV. Points: locations and seizures ----------------------------------------
 def points(src, out):
     features, skipped = [], []
     for row in read_table(src):
         lon, lat = number(get(row, "longitude")), number(get(row, "latitude"))
         if None in (lon, lat):
             skipped.append(row); continue
-        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in ("longitude", "latitude")}
-        props["_type"] = props.get("Illicit flow type", "").lower()
-        props["_loc"] = location_class(props.get("Location type", ""))
+        props = shown(row, LOCATION_FIELDS)
+        props["_type"] = clean("", get(row, "Illicit flow type")).lower()
+        props["_loc"] = location_class(clean("", get(row, "Location type")))
         if LEVEL_FROM_NAME and is_country_level(props.get("Location", "")):
             props["_loc"] = APPROX                     # drawn as a star, like Somalia's country-level places
         features.append({"type": "Feature", "properties": props,
@@ -183,7 +204,7 @@ def points(src, out):
     if skipped:
         print("     skipped (no coordinates):", [clean("", next(iter(r.values()))) for r in skipped])
 
-# IV. Lines: connections -------------------------------------------------------
+# V. Lines: connections -------------------------------------------------------
 COORDS = ("from_latitude", "from_longitude", "to_latitude", "to_longitude")
 APPROX = "insufficient geographical accuracy"
 
@@ -209,7 +230,7 @@ def connections(src, out, approx=frozenset(), every=None):
         b = (number(get(row, "To_longitude")), number(get(row, "To_latitude")))
         if None in a or None in b:
             skipped.append(f'{clean("", row.get("From"))} -> {clean("", row.get("To")) or "(no To)"}'); continue
-        props = {k: clean(k, v) for k, v in row.items() if k.lower() not in COORDS}
+        props = shown(row, FLOW_FIELDS)
         props["_type"] = props["Illicit flow type"].lower()
         ends = [name_key(props["From"]), name_key(props["To"])]
         props["_level"] = "national" if all(e in approx for e in ends) else "subnational"
@@ -226,7 +247,7 @@ def connections(src, out, approx=frozenset(), every=None):
         print(f"     skipped {len(skipped)} rows (missing coordinates, e.g. no From or no To):",
               "; ".join(skipped[:10]) + (" ..." if len(skipped) > 10 else ""))
 
-# V. Run ----------------------------------------------------------------------
+# VI. Run ----------------------------------------------------------------------
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in COUNTRIES:
         sys.exit("Usage: python scripts/make_map_data.py <country>   (one of: " + ", ".join(COUNTRIES) + ")")
