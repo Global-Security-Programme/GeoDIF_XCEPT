@@ -17,6 +17,11 @@ Extra fields, for the maps only (not shown in the hover boxes):
   "_loc"  = the location type reduced to one of three, for the dot size:
             "trafficking hub", "insufficient geographical accuracy" or "single-flow site"
             (cells like "trafficking hub; route location" count as a hub).
+            Older tables (Colombia, Myanmar, Iraq: "old_terms") use other words, recoded
+            here, in "_loc" and in the hover box alike (see OLD_TERMS):
+              empty -> "insufficient geographical accuracy" (not drawn on map 2)
+              "trafficking location" -> "single-flow site"
+              "trafficking hub" -> "trafficking hub"
   "_level" (flows only) = "national" if BOTH ends of the flow are locations whose
             "Geographic level" is "country" in the locations table, otherwise
             "subnational" (at least one end at state/province or locality level).
@@ -74,25 +79,32 @@ COUNTRIES = {
                              "from_lat": "from_latitude", "from_lon": "From_longitude",
                              "to_lat": "to_latitude", "to_lon": "to_longitude",
                              "flow_specific": "Illicit flow description"},
-                  "level_from_name": True},
+                  "level_from_name": True, "old_terms": True},
     # Myanmar (Golden Triangle case): the "...-unique-all-info" tables, with their own column
     # names, renamed to the ones above. No "Geographic level" column either (see Colombia).
-    # Location categories: "trafficking hub" -> dot; "trafficking location" and empty -> "X";
-    # country/region names (no comma) -> star, not drawn.
+    # Old location categories, recoded (see OLD_TERMS): "trafficking hub" -> dot;
+    # "trafficking location" -> single-flow site ("X"); empty -> insufficient
+    # geographical accuracy (not drawn).
     # Rows with an empty From or To (one-ended records) have no line and are skipped.
     "Myanmar":   {"connections": "myanmar_map_unique_connections.csv",
                   "locations":   "myanmar_map_locations.csv",
                   "rename": ALL_INFO_NAMES,
-                  "level_from_name": True},
+                  "level_from_name": True, "old_terms": True},
     # Iraq ("Middle East" case: Syria, Iraq and their neighbours): same table format as Myanmar.
     # No "Geographic level" column either (see Colombia).
     "Iraq":      {"connections": "syria-iraq-connections-unique-all-info-v2-2.xlsx",
                   "locations":   "syria-iraq-locations-unique-all-info-v2-2.xlsx",
                   "rename": ALL_INFO_NAMES,
-                  "level_from_name": True},
+                  "level_from_name": True, "old_terms": True},
 }
 RENAME = {}              # column names of the country being run (set in V. Run)
 LEVEL_FROM_NAME = False
+OLD_TERMS = False
+
+# The older tables' "Location type" words -> the current ones (for "old_terms" countries)
+OLD_LOCATION_TERMS = {"":                     "insufficient geographical accuracy",
+                      "trafficking location": "single-flow site",
+                      "trafficking hub":      "trafficking hub"}
 
 # III. Helpers ----------------------------------------------------------------
 def read_csv(path):
@@ -195,9 +207,14 @@ def points(src, out):
             skipped.append(row); continue
         props = shown(row, LOCATION_FIELDS)
         props["_type"] = clean("", get(row, "Illicit flow type")).lower()
-        props["_loc"] = location_class(clean("", get(row, "Location type")))
-        if LEVEL_FROM_NAME and is_country_level(props.get("Location", "")):
-            props["_loc"] = APPROX                     # drawn as a star, like Somalia's country-level places
+        loc_type = clean("", get(row, "Location type"))
+        if OLD_TERMS:                                  # older tables: recode to the current words
+            if loc_type.lower() not in OLD_LOCATION_TERMS:
+                sys.exit(f'Unknown "Location type" {loc_type!r} for {props.get("Location")!r}: add it to OLD_LOCATION_TERMS')
+            loc_type = OLD_LOCATION_TERMS[loc_type.lower()]
+            if "Location type" in props:
+                props["Location type"] = loc_type      # the hover box shows the current word too
+        props["_loc"] = location_class(loc_type)
         features.append({"type": "Feature", "properties": props,
                          "geometry": {"type": "Point", "coordinates": [lon, lat]}})
     write(features, out)
@@ -255,6 +272,7 @@ if __name__ == "__main__":
     files = COUNTRIES[country]
     RENAME = {k.lower(): v for k, v in files.get("rename", {}).items()}
     LEVEL_FROM_NAME = files.get("level_from_name", False)
+    OLD_TERMS = files.get("old_terms", False)
     data = f"{country}/data/"
     approx, every = approx_places(data + files["locations"])
     connections(data + files["connections"], data + "connections_unique.geojson", approx, every)
