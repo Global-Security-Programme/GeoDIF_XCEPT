@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Myanmar Illicit Flow Map</title>
+  <title>GeoDIF: Global Connections (Somalia, Colombia, Myanmar, Iraq)</title>
 
   <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
        A copy lives in this repo under /vendor, so the page needs no CDN,
@@ -48,6 +48,9 @@
     .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
     .legend-item.off { opacity: .35; }
     .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    .ctry { width: 10px; height: 10px; border: 1.5px solid #ffffff; border-radius: 2px; margin: 0 6px; flex-shrink: 0; }
+    #legend h4 + .legend-item { margin-top: 0; }
+    #legend .legend-item + h4 { margin-top: 12px; }
     .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
 
     #tooltip {
@@ -83,17 +86,20 @@
 
 <body>
   <div id="map"></div>
-  <div id="legend"><h4>Illicit Flow Type</h4></div>
+  <div id="legend"></div>
   <div id="tooltip"></div>
 
   <script>
     // ------------------------------------------------------------------
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
-    const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from myanmar_map_unique_connections.csv
+    // The four country folders of this site: each flow and outline is read from its own
+    // country's data/ folder and tagged with "_country", so this map always shows the
+    // same data as the country pages. The same file is map1/ of every country page;
+    // only the start view differs (each page opens on its own country, see START_VIEWS).
+    const CASE_FOLDERS = { "Somalia": "Somalia", "Colombia": "Colombia", "Myanmar": "Myanmar", "Iraq": "Iraq" };
+    const caseUrl = (folder, file) => `../../${folder}/data/${file}`;   // e.g. ../../Iraq/data/outline.geojson
     const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
-    const OUTLINE_URL     = "../data/outline.geojson";                    // Myanmar's border, to outline in white
-                                                                          // (Natural Earth 1:10m: scripts/make_outline.py)
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
     const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
 
@@ -137,7 +143,7 @@
           attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
         },
         labels: { type: "geojson", data: LABELS_URL },
-        outline: { type: "geojson", data: OUTLINE_URL }
+        outline: { type: "geojson", data: { type: "FeatureCollection", features: [] } }   // filled in on load (IV)
       },
       layers: [
         { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
@@ -185,16 +191,92 @@
       ]
     };
 
+    // Start view of each page: centred on its own country (the folder in the address,
+    // e.g. .../Somalia/map1/), at a zoom that keeps the whole globe in view
+    const START_VIEWS = {
+      Somalia:  { center: [46, 6],   zoom: 1.9 },
+      Colombia: { center: [-73, 4],  zoom: 1.9 },
+      Myanmar:  { center: [98, 18],  zoom: 1.9 },
+      Iraq:     { center: [44, 33],  zoom: 1.9 }
+    };
+    function startView() {
+      const folder = Object.values(CASE_FOLDERS).find(f => location.pathname.includes(`/${f}/`));
+      return START_VIEWS[folder] || { center: [40, 12], zoom: 1.6 };
+    }
+
+    // Curved flows: each straight line is bent into an arc (same helpers as map 2,
+    // done in Web Mercator so the curves match map 2)
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      return splitAtDateLine(pts.map(toLonLat));
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
+    }
+
     const map = new maplibregl.Map({
       container: "map",
       style: style,
-      center: [98, 18],
-      zoom: 2
+      ...startView()          // this page's own country (see START_VIEWS below)
     });
 
     // ------------------------------------------------------------------
     // III. Legend and filtering (unchanged from the Mapbox version)
     // ------------------------------------------------------------------
+    // Countries in the dataset (each flow and location carries "_country"); click to hide / show
+    const COUNTRIES = Object.keys(CASE_FOLDERS);
+    const activeCountries = new Set(COUNTRIES);
+    const countryFilter = () => ["in", ["get", "_country"], ["literal", [...activeCountries]]];
+    // One "Country" block in the legend: a small white square + name per country
+    function countryLegend(legend, onChange) {
+      legend.insertAdjacentHTML("beforeend", "<h4>Country</h4>");
+      COUNTRIES.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<div class="ctry"></div><span>${c}</span>`;
+        item.onclick = () => {
+          activeCountries.has(c) ? activeCountries.delete(c) : activeCountries.add(c);
+          item.classList.toggle("off", !activeCountries.has(c));
+          onChange();
+        };
+        legend.appendChild(item);
+      });
+    }
+
     let activeTypes = new Set();
     let colorMap = {};
     let allTypes = [];
@@ -207,21 +289,22 @@
     }
 
     function buildLineFilter() {
-      if (activeTypes.size === 0) return ["==", "1", "0"];
-      if (activeTypes.size === allTypes.length) return null;
-      return ["in", ["get", "_type"], ["literal", [...activeTypes]]];
+      return ["all", ["in", ["get", "_type"], ["literal", [...activeTypes]]], countryFilter()];
     }
 
     function applyFilter() {
       if (map.getLayer("animated-line")) map.setFilter("animated-line", buildLineFilter());
       if (map.getLayer("flow-highlight")) map.setFilter("flow-highlight", buildLineFilter());   // hidden flows can't light up
+      if (map.getLayer("focus-outline")) map.setFilter("focus-outline", countryFilter());   // outline only the countries shown
     }
 
     const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
 
     function buildLegend() {
       const legend = document.getElementById("legend");
-      legend.querySelectorAll(".legend-item, .legend-note").forEach(el => el.remove());
+      legend.innerHTML = "";
+      countryLegend(legend, applyFilter);
+      legend.insertAdjacentHTML("beforeend", "<h4>Illicit Flow Type</h4>");
 
       allTypes.forEach(type => {
         const item = document.createElement("div");
@@ -250,8 +333,27 @@
     // ------------------------------------------------------------------
     map.on("load", async () => {
       // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
-      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
-      const data = await fetch(CONNECTIONS_URL).then(r => r.json());
+      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
+
+      // The four countries' files, joined into one collection; each feature gets "_country"
+      // (the country of the folder it came from), used by the legend's country filter
+      async function loadCases(file) {
+        const parts = await Promise.all(Object.entries(CASE_FOLDERS).map(async ([country, folder]) => {
+          const fc = await fetch(caseUrl(folder, file)).then(r => r.json());
+          fc.features.forEach(f => { f.properties = { ...f.properties, _country: country }; });
+          return fc.features;
+        }));
+        return { type: "FeatureCollection", features: parts.flat() };
+      }
+      const [data, outline] = await Promise.all([loadCases("connections_unique.geojson"), loadCases("outline.geojson")]);
+      // Bend each flow into a curve, the same arcs as map 2
+      data.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const parts = arc(from, to);
+        f.geometry = parts.length === 1 ? { type: "LineString", coordinates: parts[0] }
+                                        : { type: "MultiLineString", coordinates: parts };
+      });
+      map.getSource("outline").setData(outline);   // the four countries' borders, outlined in white, detailed (scripts/make_outline.py)
 
       // Flow types present in the data, sorted by ORDER
       const typesSet = new Set();
