@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Iraq and Syria Illicit Flow Map</title>
+  <title>Iraq Illicit Flow Map</title>
 
   <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
        A copy lives in this repo under /vendor, so the page needs no CDN,
@@ -92,7 +92,7 @@
     // ------------------------------------------------------------------
     const CONNECTIONS_URL = "../data/connections_unique.geojson";        // origin -> destination arcs, from syria-iraq-connections-unique-all-info-v2-2.xlsx
     const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
-    const OUTLINE_URL     = "../data/outline.geojson";                    // Iraq's and Syria's borders, to outline in white
+    const OUTLINE_URL     = "../data/outline.geojson";                    // Iraq's border, to outline in white
                                                                           // (Natural Earth 1:10m: scripts/make_outline.py)
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
     const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
@@ -185,6 +185,50 @@
       ]
     };
 
+    // Curved flows: each straight line is bent into an arc (same helpers as map 2,
+    // done in Web Mercator so the curves match map 2)
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      return splitAtDateLine(pts.map(toLonLat));
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
+    }
+
     const map = new maplibregl.Map({
       container: "map",
       style: style,
@@ -252,6 +296,13 @@
       // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
       addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
       const data = await fetch(CONNECTIONS_URL).then(r => r.json());
+      // Bend each flow into a curve, the same arcs as map 2 (helpers below)
+      data.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const parts = arc(from, to);
+        f.geometry = parts.length === 1 ? { type: "LineString", coordinates: parts[0] }
+                                        : { type: "MultiLineString", coordinates: parts };
+      });
 
       // Flow types present in the data, sorted by ORDER
       const typesSet = new Set();

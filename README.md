@@ -12,9 +12,9 @@ index.html                 landing page: one card per country
 Colombia/                  same layout as Somalia (maps 1 and 2); tables are the two
                            "... XCEPT.xlsx" files, outline.geojson = Natural Earth Colombia
 
-Iraq/                      same layout as Somalia (maps 1 and 2; "Middle East" case: Iraq, Syria
-                           and neighbours); tables: syria-iraq-...-unique-all-info-v2-2.xlsx,
-                           outline.geojson = Natural Earth Iraq and Syria (two shapes); cover.jpeg (to add)
+Iraq/                      same layout as Somalia (maps 1 and 2); tables: syria-iraq-...-unique-all-info-v2-2.xlsx
+                           (flows across the wider Middle East), outline.geojson = Natural Earth Iraq;
+                           map 1 draws the flows as curves, like map 2
 
 Myanmar/                   same layout as Somalia (maps 1 and 2; Golden Triangle case);
                            tables: myanmar_map_unique_connections.csv, myanmar_map_locations.csv
