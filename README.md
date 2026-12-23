@@ -41,6 +41,8 @@ shared/                    used by every single country:
   images/                  logos (oxenXceptLogos.png)
   js/info.js               hover-box text
   js/conflict-layer.js     conflict heatmap of every event (maps 2 and 5)
+  js/detail-basemap.js     OpenStreetMap basemap; "relief: true" adds mountains and sea depth
+                           (Terrain Tiles on AWS, free; on map 1 only, so far Afghanistan)
   vendor/                  MapLibre GL JS, PMTiles reader
 scripts/
   make_map_data.py              tables -> .geojson, for any country

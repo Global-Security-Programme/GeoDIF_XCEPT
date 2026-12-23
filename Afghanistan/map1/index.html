@@ -334,8 +334,8 @@
     // IV. Load the connections and draw them
     // ------------------------------------------------------------------
     map.on("load", async () => {
-      // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
-      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
+      // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours, with mountains and sea depth (relief)
+      addDetailBasemap(map, COLORS.ocean, { relief: true, land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
 
       // The five countries' files, joined into one collection; each feature gets "_country"
       // (the country of the folder it came from), used by the legend's country filter
