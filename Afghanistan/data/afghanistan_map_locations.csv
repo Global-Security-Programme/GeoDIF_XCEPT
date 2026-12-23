@@ -1,0 +1,255 @@
+﻿"Case","Location","latitude","longitude","Geographic level","Location type","Role in illicit flows","Actors","Illicit flow type","Illicit flow description","Border proximity","Within 50 km of a border","Within 100 km of a border"
+"Afghanistan","South Africa",-28.9971823,25.0850499,"Country","insufficient geographical accuracy","market","","drugs","methamphetamine","",,
+"Afghanistan","Australia",-25.7099316,134.4840312,"Country","insufficient geographical accuracy","market","","drugs; other","methamphetamine","",,
+"Afghanistan","Nacala, Mozambique",-14.5439104,40.675689,"Locality","trafficking hub","transit","","drugs","heroin; methamphetamine","yes",1,1
+"Afghanistan","Pemba, Mozambique",-12.9672419,40.5118908,"Locality","trafficking hub","transit","","drugs","heroin; methamphetamine","yes",1,1
+"Afghanistan","Cabo delgado, Mozambique",-12.461991,39.3651094,"State/Province","insufficient geographical accuracy","transit","","drugs","heroin; methamphetamine","yes",0,0
+"Afghanistan","Brazil",-10.7699464,-53.0734669,"Country","insufficient geographical accuracy","supply, transit","Pakistani-origin smugglers","people","migrants","",,
+"Afghanistan","Peru",-10,-76,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Ecuador",-1.4288363,-78.7752386,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Indonesia",-0.9898182,113.915865,"Country","insufficient geographical accuracy","transit, market","","drugs; people","methamphetamine","",,
+"Afghanistan","Colombia",3.9011158,-73.0757549,"Country","insufficient geographical accuracy","supply, transit","","people","migrants","",,
+"Afghanistan","Colombo, Sri Lanka",6.93395,79.8498715,"Locality","single-flow site","market","","people","","no",1,1
+"Afghanistan","Sri Lanka",7.6176784,80.6986324,"Country","insufficient geographical accuracy","supply, market","","drugs; people","forced labour; heroin; methamphetamine; sexual exploitation (women and girls)","",,
+"Afghanistan","Panama",8.9396045,-79.9729261,"Country","insufficient geographical accuracy","supply, transit","","people","migrants","",,
+"Afghanistan","Costa Rica",9.9728372,-84.1963184,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Nicaragua",12.9344558,-85.0062125,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Philippines",14.1648628,120.86163,"Country","insufficient geographical accuracy","supply","","people","sexual exploitation (women and girls)","",,
+"Afghanistan","Honduras",14.824174,-86.6002642,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Republic of Guatemala",15.697238,-90.3639795,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","India",23.3793797,79.4433265,"Country","insufficient geographical accuracy","supply, transit, market","","drugs; people","forced labour; forced marriage; heroin; methamphetamine; opium; sexual exploitation","",,
+"Afghanistan","United Arab Emirates",23.9148696,54.3268582,"Country","insufficient geographical accuracy","transit","","drugs","heroin","",,
+"Afghanistan","Mexico",23.952825,-102.5483534,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Karachi Harbour, Sindh, Pakistan",24.815,66.96889,"Locality","single-flow site","transit","","other","","yes",1,1
+"Afghanistan","Karachi, Pakistan",24.8608,67.0104,"Locality","trafficking hub","market","","other","aragonite; copper; gold; onyx marble; rare earth minerals; tin; zinc","no",1,1
+"Afghanistan","Jebel Ali Port, The United Arab Emirates",24.98498,55.05189,"Locality","single-flow site","transit","","drugs","heroin","",1,1
+"Afghanistan","Gwadar, Pakistan",25.1253625,62.3261209,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Pasni, Pakistan",25.2621403,63.4693957,"Locality","single-flow site","transit","","drugs","","",1,1
+"Afghanistan","Dubai, United Arab Emirates",25.2674058,55.2926806,"Locality","trafficking hub","transit, market","","weapons; other","gold; military equipment","no",1,1
+"Afghanistan","Makran Coast Range, Balochistan, Pakistan",25.5,64,"Locality","trafficking hub","supply, transit","","drugs; other","heroin; methamphetamine","yes",1,1
+"Afghanistan","Chagai, Pakistan",26.4651947,65.7746353,"Locality","single-flow site","transit","","drugs","","yes",0,0
+"Afghanistan","Libya",27.0418216,18.0308191,"Country","insufficient geographical accuracy","transit","","people","","",,
+"Afghanistan","Bandar Abbas Port, Hormozgan, Iran",27.1435,56.2042,"Locality","single-flow site","transit","","drugs","opiates","",1,1
+"Afghanistan","Sistan Baluchistan, Iran",27.8234695,60.6862695,"State/Province","insufficient geographical accuracy","transit, market","Baloch community","drugs; people","methamphetamine; migrants; refugees","yes",0,0
+"Afghanistan","Mashkel, Pakistan",27.92385,62.92523,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Nepal",28.2591377,83.9441635,"Country","insufficient geographical accuracy","supply","","people","forced labour","",,
+"Afghanistan","Balochistan, Pakistan",28.47849,65.64355,"State/Province","insufficient geographical accuracy","transit","Baloch community","drugs; people; other","aragonite; copper; gold; migrants; onyx marble; rare earth minerals; refugees; tin; zinc","yes",0,0
+"Afghanistan","Sinai, Egypt",28.53914,33.97496,"Locality","single-flow site","market","","weapons","","yes",0,1
+"Afghanistan","Duk, Pakistan",28.87126,66.72324,"Locality","single-flow site","transit","","people","","no",0,0
+"Afghanistan","Bahramcha, Dishu, Afghanistan",29.42086,64.01489,"Locality","trafficking hub","supply, transit","Haqqani Network","drugs; weapons; people","heroin; methamphetamine","yes",1,1
+"Afghanistan","Nushki, Baluchistan, Pakistan",29.5513611,66.0090027,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Punjpai, Quetta, Pakistan",30.01661,66.57421,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Quetta, Pakistan",30.18414,67.00141,"Locality","single-flow site","transit","","people","","yes",0,1
+"Afghanistan","Pakistan",30.314283,70.2101036,"Country","insufficient geographical accuracy","supply, transit, market","Taliban; Tehrik-e-Taliban Pakistan; Pakistani militant groups","drugs; weapons; people; other","Afghans; ammunition; cannabis; deportees; forced armed recruitment; forced labour; forced marriage; gemstones; hashish; heroin; locally manufactured weapons; methamphetamine; migrant smuggling; migrants; military equipment; minerals; morphine; opiates; opium; refugees; returnees; sexual exploitation; sexual exploitation (girls and boys); sexual exploitation (women and girls); small arms; timber","",,
+"Afghanistan","Kang, Iran",30.3814,55.034,"Locality","trafficking hub","transit","","drugs; people","","yes",0,0
+"Afghanistan","Dishu, Helmand, Afghanistan",30.43206,63.29802,"Locality","trafficking hub","supply","Taliban","other","aragonite; copper; gold; onyx marble; rare earth minerals; tin; zinc","no",0,0
+"Afghanistan","Gulistan, Qilla Abdullah, Pakistan",30.60826,66.57686,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Nimruz, Afghanistan",30.7888845,62.2357065,"State/Province","insufficient geographical accuracy","supply","Afghan nationals; Baloch community; Haji Mali Khan Haqqani","drugs; people","forced drug smuggling (girls); heroin; methamphetamine; migrants; opium; refugees","yes",1,1
+"Afghanistan","Chaman, Balochistan, Pakistan",30.91769,66.45259,"Locality","trafficking hub","transit","","drugs; people","opiates","yes",1,1
+"Afghanistan","Milak, Sistan and Baluchestan, Iran",30.97,61.8092,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Spin Boldak, Spīn Bōldak, Kandahār, Afghanistan",30.98792,66.16975,"State/Province","insufficient geographical accuracy","supply","","drugs","opiates","yes",1,1
+"Afghanistan","Zabul, Iran",31.0306,61.4949,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Diwalan Kalay, Helmand, Afghanistan",31.07866,64.20255,"Locality","trafficking hub","supply","Haqqani Network","drugs","heroin; methamphetamine","yes",0,0
+"Afghanistan","Zaranj, Afghanistan",31.1124172,61.8865547,"Locality","trafficking hub","supply, transit, market","","drugs; people","opium","yes",1,1
+"Afghanistan","Makaji, Iran",31.11899258297184,61.810119850403815,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Tilayi, Iran",31.13864539158049,47.812282465773755,"Locality","single-flow site","transit","","people","","no",1,1
+"Afghanistan","Helmand, Afghanistan",31.185044610916002,64.160221,"State/Province","insufficient geographical accuracy","supply, transit","Taliban; Baloch community","drugs; weapons; people","heroin; migrants; opium; refugees","yes",0,0
+"Afghanistan","Loiband, Killa Saifullah, Pakistan",31.25826,67.6062,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Kang, Nimruz, Afghanistan",31.3211,61.83517,"State/Province","insufficient geographical accuracy","supply","Taliban","drugs","opium","yes",1,1
+"Afghanistan","Texas, United States",31.462733,-99.3330501,"State/Province","insufficient geographical accuracy","transit, market","","weapons","military equipment","no",0,0
+"Afghanistan","Kashmir, India",31.5560762,78.2575509,"State/Province","insufficient geographical accuracy","market","Pakistani militant groups","weapons","","yes",0,1
+"Afghanistan","Lashkar gah, Afghanistan",31.582604,64.3597571,"Locality","single-flow site","supply","","drugs","","yes",0,0
+"Afghanistan","Kandahar, Afghanistan",31.6121792,65.7122179,"Locality","trafficking hub","supply, transit","Taliban","drugs; weapons","heroin; methamphetamine","yes",0,0
+"Afghanistan","Kamar-ud-din Karez, Zhob, Pakistan",31.6591,68.40331,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Nad e Ali, Helmand, Afghanistan",31.6666369,64.277731,"Locality","single-flow site","supply","","drugs","","no",0,0
+"Afghanistan","Raja, Pakistan",32.01544,72.46813,"Locality","route location","transit","","people","","yes",0,0
+"Afghanistan","Delaram, Nimruz, Afghanistan",32.16434,63.42678,"Locality","single-flow site","supply, transit","","drugs","opium","yes",0,0
+"Afghanistan","Bakwa, Farah, Afghanistan",32.21478,62.88093,"State/Province","insufficient geographical accuracy","supply, market","","drugs","drug precursors","no",0,0
+"Afghanistan","South Waziristan, Pakistan",32.30397,69.68207,"State/Province","insufficient geographical accuracy","transit","","drugs","","yes",1,1
+"Afghanistan","South Khorasan, Iran",32.5,59.5,"State/Province","insufficient geographical accuracy","transit","","people","","yes",0,0
+"Afghanistan","Iran",32.55802,54.3059103,"Country","insufficient geographical accuracy","supply, transit, market","Taliban","drugs; weapons; people; other","adult males; Afghans; cannabis; child trafficking; deportees; forced armed recruitment; forced drug smuggling (girls); forced labour; forced marriage; heroin; irregular migrants; light weapons; marble; methamphetamine; migrant smuggling; migrants; military equipment; morphine; muscovite; narcotics; opiates; opium; refugees; returnees; sexual exploitation; sexual exploitation (girls and boys); sexual exploitation (women and girls)","",,
+"Afghanistan","Do Manda, Afghanistan",32.59946,67.43425,"Locality","single-flow site","transit","","weapons","","yes",0,0
+"Afghanistan","Dak, Afghanistan",32.8,61.23333,"Locality","single-flow site","supply, transit","","people","","yes",0,1
+"Afghanistan","North Waziristan, Pakistan",32.95087,69.95764,"State/Province","insufficient geographical accuracy","transit","","drugs","","yes",1,1
+"Afghanistan","Iraq",33.0389747,43.7771724,"Country","insufficient geographical accuracy","transit","","drugs","heroin","",,
+"Afghanistan","Baghran, Helmand, Afghanistan",33.0599709,65.09478,"Locality","single-flow site","supply","","drugs","drug precursors","no",0,0
+"Afghanistan","Tani, Afghanistan",33.242363,69.8236389,"Locality","single-flow site","transit","","weapons","","no",1,1
+"Afghanistan","Ghazni province, Afghanistan",33.2605691,67.8533858,"State/Province","insufficient geographical accuracy","transit, market","","weapons","military equipment","no",0,0
+"Afghanistan","Sher Khan, Afghanistan",33.28339,68.47476,"Locality","single-flow site","transit","","other","scrap metal","yes",0,0
+"Afghanistan","Shindand district, Herat, Afghanistan",33.30294,62.1474,"Locality","single-flow site","supply","","other","muscovite","yes",0,0
+"Afghanistan","Khost, Afghanistan",33.33951,69.92041,"Locality","single-flow site","supply","","weapons","","no",1,1
+"Afghanistan","Taywara, Ghor, Afghanistan",33.48105,64.38963,"State/Province","insufficient geographical accuracy","supply","","drugs","drug precursors","no",0,0
+"Afghanistan","Jaji Maidan, Jājī Maīdān, Khowst, Afghanistan",33.64077,70.07888,"State/Province","insufficient geographical accuracy","transit","","weapons","","no",1,1
+"Afghanistan","Darra Adam Khel, Kohat, Khyber Pakhtunkhwa, Pakistan",33.65799659357013,71.51448834273681,"Locality","trafficking hub","supply, transit, market","","weapons","light weapons; locally manufactured weapons; military equipment; small arms","yes",0,1
+"Afghanistan","Orakzai, Pakistan",33.70777,71.00238,"State/Province","insufficient geographical accuracy","market","ISIL-K","other","pine nuts; timber","yes",1,1
+"Afghanistan","Islamabad, Pakistan",33.72148,73.04329,"Locality","single-flow site","transit, market","","people","","no",0,0
+"Afghanistan","Afghanistan",33.8311371,66.0247118,"Country","insufficient geographical accuracy","supply, transit, market","Taliban; Al-Qaeda","drugs; weapons; people; other","adult males; Afghans; ammunition; boys; cannabis; child trafficking; children; deportees; drug precursors; forced armed recruitment; forced labour; forced marriage; gemstones; gold; hashish; heroin; irregular migrants; light weapons; locally manufactured weapons; marble; methamphetamine; migrant smuggling; migrants; military equipment; minerals; morphine; narcotics; opiates; opioids; opium; refugees; returnees; sexual exploitation; sexual exploitation (boys); sexual exploitation (girls and boys); sexual exploitation (women and girls); small arms; timber","",,
+"Afghanistan","Parachinar, Pakistan",33.8986931,70.097084,"Locality","trafficking hub","transit, market","Taliban","weapons; other","lapis lazuli; talc","yes",1,1
+"Afghanistan","Bara, Khyber, Khyber Pakhtunkhwa, Pakistan",33.90111,70.88972,"Locality","single-flow site","transit","","weapons","","no",1,1
+"Afghanistan","Tirah, Khyber, Khyber Pakhtunkhwa, Pakistan",33.92353,70.47298,"Locality","trafficking hub","transit, market","Taliban","drugs","heroin; opium","yes",1,1
+"Afghanistan","Zeran, Pakistan",33.92473,70.13419,"Locality","single-flow site","transit","","weapons","","yes",1,1
+"Afghanistan","Peshawar, Pakistan",34.008,71.57849,"Locality","trafficking hub","supply, market","","weapons","light weapons; locally manufactured weapons; military equipment; small arms","yes",0,1
+"Afghanistan","Zagros Mountains, Iran",34.01391,48.40231,"Locality","single-flow site","transit","","people","","",0,0
+"Afghanistan","Logar, Afghanistan",34.0320301,69.1543552,"State/Province","insufficient geographical accuracy","supply","","people","adult males; forced armed recruitment","yes",0,1
+"Afghanistan","Naziyan,Nangarhar, Afghanistan",34.05591,70.82577,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Pachir wa Agam, Nangarhar, Afghanistan",34.08776,70.28059,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs; weapons","heroin","yes",1,1
+"Afghanistan","Deh Bala, Nangarhar, Afghanistan",34.08845,70.44382,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Dur Baba, Nangarhar, Afghanistan",34.09797,70.96303,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs","heroin","yes",1,1
+"Afghanistan","Landi Kotal, Khyber, Khyber Pakhtunkhwa, Pakistan",34.0988,71.14108,"Locality","single-flow site","transit","","weapons","","yes",1,1
+"Afghanistan","Torikham, Khyber Pakhtunkhwa, Pakistan",34.122565994986765,71.10480448885735,"Locality","trafficking hub","supply, transit","","drugs; weapons","locally manufactured weapons; military equipment","yes",1,1
+"Afghanistan","Achin,Nangarhar, Afghanistan",34.12583,70.70778,"Locality","single-flow site","transit","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Torkham, Afghanistan",34.13066414476304,71.08345577365084,"Locality","single-flow site","transit","","weapons","military equipment","yes",1,1
+"Afghanistan","Sherzad, Nangarhar, Afghanistan",34.19418,69.98013,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Markoh, Shinwar, Afghanistan",34.20575,70.79581,"State/Province","insufficient geographical accuracy","supply","","drugs","cannabis; opiates; opium","no",1,1
+"Afghanistan","Shanshobay, Ḩişārak, Nangarhar, Afghanistan",34.22214,69.89992,"Locality","single-flow site","supply, transit","","drugs","opium","yes",1,1
+"Afghanistan","Khogyani, Nangarhar, Afghanistan",34.2315,70.1494,"State/Province","insufficient geographical accuracy","transit","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Hisarak, Nangarhar, Afghanistan",34.27948,69.76872,"State/Province","insufficient geographical accuracy","supply","Taliban","drugs","heroin","no",1,1
+"Afghanistan","Nangarhar, Afghanistan",34.2907395,70.4633335,"State/Province","insufficient geographical accuracy","supply, transit","Taliban; ISIL-K","drugs; weapons; other","hashish; heroin; lapis lazuli; light weapons; methamphetamine; military equipment; opium; pine nuts; small arms; talc; timber; weapons","yes",1,1
+"Afghanistan","Herat, Afghanistan",34.3360337,62.1875289,"Locality","trafficking hub","supply, transit","","people","families; forced drug smuggling (girls)","yes",0,0
+"Afghanistan","Jalalabad, Afghanistan",34.42647,70.45153,"Locality","single-flow site","supply, transit","Taliban","weapons","","no",0,1
+"Afghanistan","Khyber Pakhtunkhwa, Pakistan",34.4868738,72.0894689,"State/Province","insufficient geographical accuracy","supply, market","Taliban","drugs; weapons","heroin; military equipment; small arms; weapons","yes",0,1
+"Afghanistan","Kabul, Afghanistan",34.5218409,69.1806732,"Locality","trafficking hub","supply, transit, market","","drugs; weapons; people","adult males; families; heroin; military equipment; opium; sexual exploitation","no",0,0
+"Afghanistan","Bajaur, Pakistan",34.75732,71.49067,"State/Province","insufficient geographical accuracy","transit","","drugs","","yes",1,1
+"Afghanistan","Syria",35.0128085,38.5052733,"Country","insufficient geographical accuracy","transit, market","","people","forced armed recruitment","",,
+"Afghanistan","Cyprus",35.0499633,33.2230541,"Country","insufficient geographical accuracy","transit, market","","people","families; migrants","",,
+"Afghanistan","Badghis, Afghanistan",35.1045965,63.5236923,"State/Province","insufficient geographical accuracy","supply, transit, market","","drugs; people","forced drug smuggling (girls); opium","yes",0,1
+"Afghanistan","Khorasan Razavi, Iran",35.25,59,"State/Province","route location; insufficient geographical accuracy","transit","","drugs; people","methamphetamine","yes",0,0
+"Afghanistan","Kunar, Afghanistan",35.2504427,71.0896256,"State/Province","insufficient geographical accuracy","supply, transit","ISIL; Taliban","weapons; people; other","ammonium nitrate; ammunition; forced armed recruitment; timber","yes",0,1
+"Afghanistan","Tehran, Iran",35.6863968,51.4328575,"Locality","route location; single-flow site/trafficking hub","transit, market","","people","adult males; families","no",0,0
+"Afghanistan","Nuristan, Afghanistan",35.70083,71.52,"Locality","single-flow site","supply","","people","forced armed recruitment","yes",1,1
+"Afghanistan","Pashtun Kot, Faryab province, Afghanistan",35.80994,64.77813,"State/Province","insufficient geographical accuracy","transit, market","","weapons","military equipment","no",0,1
+"Afghanistan","Baghlan, Afghanistan",36.13068,68.70829,"Locality","single-flow site","supply","","drugs","opium","no",0,0
+"Afghanistan","Mashhad, Razavi Khorasan, Iran",36.29807,59.60567,"Locality","single-flow site","transit","","people","families","no",0,1
+"Afghanistan","California, United States",36.3741057,-119.27023,"State/Province","insufficient geographical accuracy","transit","","people","","yes",0,0
+"Afghanistan","China",36.5673484,103.930027,"Country","insufficient geographical accuracy","supply, market","","drugs; weapons; people","cannabis; heroin; methamphetamine; military equipment; opium; sexual exploitation (women and girls)","",,
+"Afghanistan","Takhar, Afghanistan",36.6037521,69.7261908,"State/Province","insufficient geographical accuracy","transit","Jamaat Ansarullah","drugs","heroin","yes",0,1
+"Afghanistan","Eshkashim, Tajikistan",36.72484,71.61331,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Kunduz, Afghanistan",36.72895,68.857,"Locality","trafficking hub","supply, transit","Jamaat Ansarullah","drugs; other","heroin; scrap metal","yes",0,1
+"Afghanistan","Warduj, Badakhshān, Afghanistan",36.75708,71.18236,"State/Province","insufficient geographical accuracy","supply","Jamaat Ansarullah","drugs","heroin","no",1,1
+"Afghanistan","Tashkan, Badakhshān, Afghanistan",36.77022,70.39591,"State/Province","insufficient geographical accuracy","supply","Jamaat Ansarullah","drugs","heroin","no",0,0
+"Afghanistan","Kishim, Afghanistan",36.77221,70.13255,"State/Province","insufficient geographical accuracy","supply","Jamaat Ansarullah","drugs","heroin","no",0,0
+"Afghanistan","Tabai, Afghanistan",36.88039,66.17911,"Locality","trafficking hub","transit","","drugs","cannabis; opiates; opium","yes",0,1
+"Afghanistan","Bodrum, Türkiye",37.035756,27.429312,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Pashmaki, Iran",37.15833,49.80253,"Locality","single-flow site","transit","","people","","no",1,1
+"Afghanistan","Hairatan, Afghanistan",37.2214,67.4241,"Locality","single-flow site","transit","","weapons","","yes",1,1
+"Afghanistan","Panj, Afghanistan",37.288347,69.1919803,"State/Province","insufficient geographical accuracy","transit","Taliban","weapons","military equipment; weapons","yes",1,1
+"Afghanistan","Farkhor, Tajikistan",37.4916416,69.4006353,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Hamadoni, Tajikistan",37.7036,69.65214,"State/Province","insufficient geographical accuracy","transit","","drugs","opium","yes",1,1
+"Afghanistan","San Francisco Bay, Alameda, California, United States",37.70826,-122.28025,"Locality","single-flow site","market","Afghan nationals","drugs","heroin","yes",1,1
+"Afghanistan","Shuroabad, Tajikistan",37.84137,70.04865,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Khatlon, Tajikistan",37.8417043,69.1625772,"State/Province","insufficient geographical accuracy","transit","","drugs","","yes",0,1
+"Afghanistan","Rushan, Tajikistan",37.94487,71.55745,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Athens, Greece",37.9753357,23.7361497,"Locality","single-flow site","transit, market","","people","adult males","yes",1,1
+"Afghanistan","Gorno-Badakhshan, Tajikistan",38,73,"State/Province","insufficient geographical accuracy","transit","Jamaat Ansarullah","drugs","heroin","yes",0,1
+"Afghanistan","Surxondaryo, Uzbekistan",38.0314674,67.4831718,"State/Province","insufficient geographical accuracy","transit","","drugs","heroin","yes",0,1
+"Afghanistan","Murghab, Tajikistan",38.17023,73.96674,"Locality","single-flow site","transit","","drugs","","yes",0,1
+"Afghanistan","Seferihisar, Türkiye",38.1843672,26.8853089,"State/Province","insufficient geographical accuracy","transit","","people","","yes",1,1
+"Afghanistan","Cesme, Türkiye",38.300733,26.4067879,"State/Province","insufficient geographical accuracy","transit","","people","","yes",1,1
+"Afghanistan","Izmir, Türkiye",38.418724,27.129601,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Badakhshan, Afghanistan",38.491122,70.9892327,"State/Province","insufficient geographical accuracy","supply, transit, market","","drugs","heroin; opium","yes",1,1
+"Afghanistan","Van, Türkiye",38.503493,43.396448,"Locality","single-flow site","transit","","people","","yes",0,1
+"Afghanistan","Dushanbe, Tajikistan",38.53575,68.77905,"Locality","trafficking hub","transit","Jamaat Ansarullah","drugs","heroin; opium","no",0,1
+"Afghanistan","Khoy, Iran",38.5503,44.9521,"Locality","single-flow site","transit","","people","","yes",0,1
+"Afghanistan","Özalp, Türkiye",38.657149,43.989069,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Greece",39,22,"Country","insufficient geographical accuracy","transit, market","","drugs; people","children; families; forced armed recruitment; forced labour; heroin; methamphetamine; sexual exploitation (boys)","",,
+"Afghanistan","Tajikistan",39,71,"Country","insufficient geographical accuracy","supply, transit, market","","drugs; weapons; people; other","forced labour; hashish; heroin; methamphetamine; military equipment; opiates; opium; refugees; scrap metal; sexual exploitation (women and girls); weapons","",,
+"Afghanistan","Pamir, Tajikistan",39.03186492438749,72.00621139000404,"Locality","single-flow site","transit","","drugs","opiates","no",1,1
+"Afghanistan","Türkiye",39.0662506,35.1422863,"Country","insufficient geographical accuracy","transit, market","Taliban","drugs; people","adult males; cannabis; forced labour; heroin; methamphetamine; migrants; morphine; opiates; opium; returnees","",,
+"Afghanistan","Dikili, Türkiye",39.0869209,26.9168059,"State/Province","insufficient geographical accuracy","transit","","people","","yes",1,1
+"Afghanistan","Calidran, Türkiye",39.134968,43.900343,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Turkmenistan",39.1933582,59.1752529,"Country","insufficient geographical accuracy","supply, transit, market","","drugs","heroin; opiates; opium","",,
+"Afghanistan","Lesbos Island, Greece",39.20353,26.27655,"Locality","single-flow site","transit, market","","people","","yes",1,1
+"Afghanistan","Ayni, Tajikistan",39.2495258,68.6758123,"State/Province","insufficient geographical accuracy","transit","","drugs","opium","yes",1,1
+"Afghanistan","Maku, West Azerbaijan, Iran",39.33333,44.75,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","United States",39.3987032,-99.4146192,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; methamphetamine; migrants","",0,0
+"Afghanistan","Dogubayazit, Türkiye",39.544873,44.08494,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Sughd, Tajikistan",39.7998118,69.2389628,"State/Province","insufficient geographical accuracy","transit","","drugs","heroin; opium","yes",1,1
+"Afghanistan","Isfana, Kyrgyzstan",39.8384139,69.524325,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Korgon, Batken, Kyrgyzstan",39.88899,69.93559,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Batken, Kyrgyzstan",40.0588778,70.8191778,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Isfara, Tajikistan",40.113487,70.605458,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Canakkale, Türkiye",40.151555,26.405688,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Kara-Tumshuk, Batken, Kyrgyzstan",40.20648,71.04278,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Kyzyl-Kiya, Batken, Kyrgyzstan",40.25684,72.12793,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Nookat , Osh Oblast, Kyrgyzstan",40.26597,72.61834,"Locality","single-flow site","transit, market","","drugs","opium","no",1,1
+"Afghanistan","Khujand, Tajikistan",40.28256,69.62216,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Azerbaijan",40.290162,47.5287074,"Country","insufficient geographical accuracy","supply, transit, market","","drugs","heroin; methamphetamine; opiates; opium","",,
+"Afghanistan","Armenia",40.2930849,44.9402213,"Country","insufficient geographical accuracy","transit","","drugs","heroin","",,
+"Afghanistan","Osh, Kyrgyzstan",40.5349111,72.8040472,"Locality","single-flow site","transit","","drugs","opium","no",1,1
+"Afghanistan","Kara-Suu, Kyrgyzstan",40.7046,72.86666,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Jalal-Abad, Kyrgyzstan",40.9376139,72.9823194,"Locality","single-flow site","transit","","drugs","opium","no",1,1
+"Afghanistan","Ayvacik, Türkiye",40.9892539,36.630997,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Istanbul, Türkiye",41.0129952,28.9747973,"Locality","trafficking hub","transit","","people","adult males; families","yes",1,1
+"Afghanistan","Massy, Kyrgyzstan",41.0601,72.63285,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Albania",41.1345533,20.0642064,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; migrants","",,
+"Afghanistan","Toshkent, Tashkent, Uzbekistan",41.26465,69.21627,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Kaplanbek, Tashkent, Uzbekistan",41.3152751,69.2891866,"Locality","single-flow site","transit","","drugs","opiates","yes",1,1
+"Afghanistan","Tash-Kumyr, Kyrgyzstan",41.3456861,72.2166944,"Locality","single-flow site","transit","","drugs","opium","no",1,1
+"Afghanistan","Kyrgyzstan",41.4319785,74.4675942,"Country","insufficient geographical accuracy","supply, transit, market","","drugs","heroin; methamphetamine; opiates; opium","",,
+"Afghanistan","Saryagash, Chimkent Oblast, Kazakhstan",41.46042,69.16791,"Locality","single-flow site","transit","","drugs","","yes",1,1
+"Afghanistan","Uzbekistan",41.5813456,63.421883,"Country","insufficient geographical accuracy","supply, transit, market","","drugs; weapons","hashish; heroin; opiates; opium","",,
+"Afghanistan","North Macedonia",41.6107399,21.7155269,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; migrants; sexual exploitation (boys)","",,
+"Afghanistan","Kara-Kul, Kyrgyzstan",41.6308833,72.6749917,"Locality","single-flow site","transit","","drugs","opium","no",0,1
+"Afghanistan","Toktogul, Kyrgyzstan",41.8741611,72.9435528,"Locality","single-flow site","transit","","drugs","opium","no",0,1
+"Afghanistan","Georgia",42.18318103910561,43.56604556348845,"Country","insufficient geographical accuracy","transit","","drugs","heroin; methamphetamine; opiates","",,
+"Afghanistan","Lojane, North Macedonia",42.23272,21.6653897,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Miratovac, Serbia",42.258436,21.663388,"Locality","route location","transit","","people","","yes",1,1
+"Afghanistan","Bulgaria",42.7550084,25.2364122,"Country","insufficient geographical accuracy","transit, market","","drugs; people","drug precursors; heroin; methamphetamine; migrants","",,
+"Afghanistan","Montenegro",42.7961547,19.2520995,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; migrants","",,
+"Afghanistan","Italy",42.83333,12.83333,"Country","insufficient geographical accuracy","transit, market","Pakistani organised crime group","drugs; people","heroin","",,
+"Afghanistan","Bishkek, Kyrgyzstan",42.8844194,74.5766194,"Locality","single-flow site","transit","","drugs","heroin","no",1,1
+"Afghanistan","Taraz, Kazakhstan",42.8859799,71.3656452,"Locality","single-flow site","transit","","drugs","opium","yes",1,1
+"Afghanistan","Korday, Qorday auyldyq okrug, Zhambyl oblysy, Kazakhstan",43.0443543,74.7089166,"Locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Afghanistan","Port of Varna, Bulgaria",43.1929739,27.9211771,"Locality","single-flow site","transit","","drugs","heroin","",1,1
+"Afghanistan","Almaty, Kazakhstan",43.2515622,76.9089372,"Locality","trafficking hub","transit","","drugs","heroin; opium","yes",1,1
+"Afghanistan","Oregon, United States",43.9387802,-120.5585609,"State/Province","insufficient geographical accuracy","transit, market","","weapons","military equipment","no",0,0
+"Afghanistan","Serbia",44.0293646,20.8045505,"Country","insufficient geographical accuracy","transit, market","","drugs; people","adult males; heroin; methamphetamine; migrants; sexual exploitation (boys)","",,
+"Afghanistan","Bosnia and Herzegovina",44.1682541,17.7852499,"Country","insufficient geographical accuracy","transit, market","","drugs; people","adult males; heroin; migrants","",,
+"Afghanistan","Bucharest, Romania",44.4355816,26.1022199,"Locality","single-flow site","transit","Pakistani organised crime group","people","","no",0,1
+"Afghanistan","Belgrade, Serbia",44.8150674,20.4604746,"Locality","single-flow site","transit, market","","people","adult males","no",0,0
+"Afghanistan","Croatia",45.1186796,15.4356238,"Country","insufficient geographical accuracy","transit, market","","drugs","heroin","",,
+"Afghanistan","Koper port, Slovenia",45.55663,13.73506,"Locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Afghanistan","Brasov, Romania",45.6494899,25.6065501,"Locality","single-flow site","transit","Pakistani organised crime group","people","","no",0,0
+"Afghanistan","Timisoara, Romania",45.7509747,21.2261973,"Locality","single-flow site","transit","","people","","yes",0,1
+"Afghanistan","Romania",45.845855,24.9734722,"Country","insufficient geographical accuracy","transit, market","","drugs","heroin","",,
+"Afghanistan","Slovenia",46.1195548,14.8217605,"Country","insufficient geographical accuracy","transit, market","","drugs","heroin","",,
+"Afghanistan","Astrakhan, Russia",46.3471425,48.0264597,"Locality","single-flow site","transit","","drugs","heroin","yes",0,1
+"Afghanistan","France",46.559417,2.55054,"Country","insufficient geographical accuracy","transit, market","","drugs; people","families; methamphetamine; sexual exploitation (boys)","",,
+"Afghanistan","Atyrau, Kazakhstan",47.117758,51.9145003,"Locality","single-flow site","transit","","drugs","heroin","no",1,1
+"Afghanistan","Hungary",47.1670888,19.4245317,"Country","insufficient geographical accuracy","supply, transit, market","","drugs; people","children; heroin; methamphetamine; sexual exploitation (boys)","",,
+"Afghanistan","Austria",47.58581,14.1370769,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; methamphetamine","",,
+"Afghanistan","Kazakhstan",48.1831062,67.1950455,"Country","insufficient geographical accuracy","supply, transit, market","","drugs","cannabis; hashish; heroin; methamphetamine; opiates; opium","",,
+"Afghanistan","Volgograd, Russia",48.70959,44.51417,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Ukraine",49.0268984,31.3749261,"Country","insufficient geographical accuracy","transit","","drugs","heroin; opioids","",,
+"Afghanistan","Czechia",49.738854,15.3317703,"Country","insufficient geographical accuracy","transit, market","","drugs","heroin; methamphetamine","",,
+"Afghanistan","Aktobe, Aqtöbe oblysy, Kazakhstan",50.294924,57.2030963,"Locality","single-flow site","transit","","drugs","heroin","yes",0,0
+"Afghanistan","Liège, Belgium",50.6317792,5.5904714,"Locality","single-flow site","transit","","people","","no",1,1
+"Afghanistan","Belgium",50.6406829,4.6610704,"Country","insufficient geographical accuracy","transit","","people","children","",,
+"Afghanistan","Brussels, Belgium",50.8980736,4.4062415,"Locality","single-flow site","transit","Kurdish smuggling network","people","","no",0,1
+"Afghanistan","Wetteren, Belgium",50.9944935,3.8702323,"Locality","single-flow site","transit","British nationals","people","","no",1,1
+"Afghanistan","Dunkirk, France",51.0344,2.37681,"Locality","single-flow site","transit","","people","","yes",1,1
+"Afghanistan","Germany",51.110631,10.3922779,"Country","insufficient geographical accuracy","transit, market","Pakistani organised crime group","drugs; people","families; heroin; methamphetamine; opiates; sexual exploitation (boys)","",,
+"Afghanistan","Uralsk, Kazakhstan",51.23333,51.36667,"Locality","single-flow site","transit","","drugs","heroin","yes",1,1
+"Afghanistan","Saratov, Russia",51.5410876,46.0362867,"Locality","single-flow site","transit","","drugs","heroin","yes",0,0
+"Afghanistan","Voronez, Russia",51.67204,39.1843,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Orenburg, Russia",51.7678264,55.0976595,"Locality","single-flow site","transit","","drugs","heroin","yes",0,0
+"Afghanistan","Poland",52.1237902,19.398769,"Country","insufficient geographical accuracy","transit, market","","drugs","heroin; opiates","",,
+"Afghanistan","The Netherlands",52.2493753,5.6161264,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; methamphetamine","",,
+"Afghanistan","England",52.5941207,-1.4648042,"State/Province","insufficient geographical accuracy","market","","people","children","",0,0
+"Afghanistan","Tambov, Russia",52.7211669,41.4529835,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Penza, Russia",53.20381,44.9714228,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Samara, Russia",53.2053488,50.1631197,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","United Kingdom",53.4083866,-1.9695595,"Country","insufficient geographical accuracy","market","","people","children","",,
+"Afghanistan","Belarus",53.5422087,28.0500954,"Country","insufficient geographical accuracy","transit","","drugs","heroin; opiates","",,
+"Afghanistan","Hamburg Port, Germany",53.5441676,9.989978,"Locality","single-flow site","transit","","drugs","heroin","",1,1
+"Afghanistan","Saransk, Russia",54.18515,45.1852326,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Ulyanovsk, Russia",54.3187042,48.3976353,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Ufa, Russia",54.7734578,56.0347468,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Lithuania",55.3369361,23.9003966,"Country","insufficient geographical accuracy","supply, transit, market","","drugs; weapons","heroin; military equipment","",,
+"Afghanistan","Moscow, Russia",55.7565408,37.6149202,"Locality","single-flow site","transit, market","","drugs","heroin","no",0,0
+"Afghanistan","Glasgow, Scotland",55.863625,-4.2368699,"Locality","single-flow site","supply","","weapons","military equipment","no",1,1
+"Afghanistan","Vladimir, Russia",56.1284766,40.4072411,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Cheboksary, Russia",56.1432598,47.2534777,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Nizhny Novgorod, Russia",56.3265567,44.0081101,"Locality","single-flow site","transit","","drugs","heroin","no",0,0
+"Afghanistan","Canada",60.10867,-113.64258,"Country","insufficient geographical accuracy","transit, market","","drugs; people","heroin; migrants; opium","",,
+"Afghanistan","Russia",61.9895262,96.8053715,"Country","insufficient geographical accuracy","transit, market","","drugs","cannabis; heroin; methamphetamine; opiates; opioids; opium","",,

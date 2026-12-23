@@ -9,6 +9,10 @@ Built with MapLibre GL JS (open source), served by GitHub Pages.
 ```
 index.html                 landing page: one card per country
 
+Afghanistan/               same layout as Somalia (maps 1 and 2) and same table format;
+                           tables: afghanistan_map_unique_connections.csv, afghanistan_map_locations.csv,
+                           outline.geojson = Natural Earth Afghanistan; cover.jpeg = cover photo (to add)
+
 Colombia/                  same layout as Somalia (maps 1 and 2); tables are the two
                            "... XCEPT.xlsx" files, outline.geojson = Natural Earth Colombia
 
@@ -53,7 +57,7 @@ Addresses: `global-security-programme.github.io/GeoDIF_XCEPT/<Country>/`, and ea
 Replace the tables in `<Country>/data/`, then from the repo root:
 
 ```
-python scripts/make_map_data.py <Country>      # Somalia, Colombia, Myanmar or Iraq
+python scripts/make_map_data.py <Country>      # Somalia, Colombia, Myanmar, Iraq or Afghanistan
 ```
 
 The hover boxes show the same fields, in the same order, in every country (fields a country's
@@ -61,7 +65,7 @@ table doesn't have are left out):
 
 - Locations: Case, Location, (Geographic level), Location type, Role in illicit flows, Actors,
   Illicit flow type, (Illicit flow description), Border proximity, Within 50 km of a border,
-  Within 100 km of a border. The two in brackets are only in Somalia's table.
+  Within 100 km of a border. The two in brackets are only in Somalia's and Afghanistan's tables.
 - Flows: Case, From, To, Illicit flow type, Illicit flow description, Mode of transport, Means of transport.
 
 They are set at the top of `scripts/make_map_data.py` (LOCATION_FIELDS, FLOW_FIELDS); each country's

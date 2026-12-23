@@ -28,7 +28,7 @@ Extra fields, for the maps only (not shown in the hover boxes):
             The ends are found by name: "From"/"To" = "Location" (case and spaces ignored).
 
 Run from the repo root, naming the country folder:
-    python scripts/make_map_data.py Somalia      (or Colombia, Myanmar, Iraq)
+    python scripts/make_map_data.py Somalia      (or Colombia, Myanmar, Iraq, Afghanistan)
 Needs: openpyxl, only for .xlsx tables  (uv pip install openpyxl)
 
 To add a country: put its tables in <Country>/data/ and add one entry to COUNTRIES.
@@ -43,7 +43,7 @@ LOCATION_FIELDS = ["Case", "Location", "Geographic level", "Location type", "Rol
                    "Border proximity", "Within 50 km of a border", "Within 100 km of a border"]
 FLOW_FIELDS     = ["Case", "From", "To", "Illicit flow type", "Illicit flow description",
                    "Mode of transport", "Means of transport"]
-# (Only Somalia's locations table has "Geographic level" and "Illicit flow description".)
+# (Only the locations tables of Somalia and Afghanistan have "Geographic level" and "Illicit flow description".)
 
 # Column names used by the Myanmar and Iraq tables ("...-unique-all-info" format)
 ALL_INFO_NAMES = {"case": "Case", "flow_type": "Illicit flow type",
@@ -96,6 +96,9 @@ COUNTRIES = {
                   "locations":   "syria-iraq-locations-unique-all-info-v2-2.xlsx",
                   "rename": ALL_INFO_NAMES,
                   "level_from_name": True, "old_terms": True},
+    # Afghanistan: same table format and column names as Somalia, so nothing to rename
+    "Afghanistan": {"connections": "afghanistan_map_unique_connections.csv",
+                    "locations":   "afghanistan_map_locations.csv"},   # no seizures table
 }
 RENAME = {}              # column names of the country being run (set in V. Run)
 LEVEL_FROM_NAME = False

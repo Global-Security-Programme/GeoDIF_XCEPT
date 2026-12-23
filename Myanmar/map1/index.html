@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GeoDIF: Global Connections (Somalia, Colombia, Myanmar, Iraq)</title>
+  <title>GeoDIF: Global Connections (Somalia, Colombia, Myanmar, Iraq, Afghanistan)</title>
 
   <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
        A copy lives in this repo under /vendor, so the page needs no CDN,
@@ -94,11 +94,11 @@
     // ------------------------------------------------------------------
     // I. Data files (all in this repo, no external services)
     // ------------------------------------------------------------------
-    // The four country folders of this site: each flow and outline is read from its own
+    // The five country folders of this site: each flow and outline is read from its own
     // country's data/ folder and tagged with "_country", so this map always shows the
     // same data as the country pages. The same file is map1/ of every country page;
     // only the start view differs (each page opens on its own country, see START_VIEWS).
-    const CASE_FOLDERS = { "Somalia": "Somalia", "Colombia": "Colombia", "Myanmar": "Myanmar", "Iraq": "Iraq" };
+    const CASE_FOLDERS = { "Somalia": "Somalia", "Colombia": "Colombia", "Myanmar": "Myanmar", "Iraq": "Iraq", "Afghanistan": "Afghanistan" };
     const caseUrl = (folder, file) => `../../${folder}/data/${file}`;   // e.g. ../../Iraq/data/outline.geojson
     const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
     const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
@@ -198,7 +198,8 @@
       Somalia:  { center: [46, 6],   zoom: 1.9 },
       Colombia: { center: [-73, 4],  zoom: 1.9 },
       Myanmar:  { center: [98, 18],  zoom: 1.9 },
-      Iraq:     { center: [44, 33],  zoom: 1.9 }
+      Iraq:     { center: [44, 33],  zoom: 1.9 },
+      Afghanistan: { center: [66, 34], zoom: 1.9 }
     };
     function startView() {
       const folder = Object.values(CASE_FOLDERS).find(f => location.pathname.includes(`/${f}/`));
@@ -336,7 +337,7 @@
       // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
       addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
 
-      // The four countries' files, joined into one collection; each feature gets "_country"
+      // The five countries' files, joined into one collection; each feature gets "_country"
       // (the country of the folder it came from), used by the legend's country filter
       async function loadCases(file) {
         const parts = await Promise.all(Object.entries(CASE_FOLDERS).map(async ([country, folder]) => {
@@ -354,7 +355,7 @@
         f.geometry = parts.length === 1 ? { type: "LineString", coordinates: parts[0] }
                                         : { type: "MultiLineString", coordinates: parts };
       });
-      map.getSource("outline").setData(outline);   // the four countries' borders, outlined in white, detailed (scripts/make_outline.py)
+      map.getSource("outline").setData(outline);   // the five countries' borders, outlined in white, detailed (scripts/make_outline.py)
 
       // Flow types present in the data, sorted by ORDER
       const typesSet = new Set();

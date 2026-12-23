@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GeoDIF: Global Connections (Somalia, Colombia, Myanmar, Iraq, Afghanistan)</title>
+
+  <!-- MapLibre GL JS: open-source (BSD-3) fork of Mapbox GL JS v1.
+       A copy lives in this repo under /vendor, so the page needs no CDN,
+       no access token and no paid tile service. -->
+  <script src="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.js"></script>
+  <link href="../../shared/vendor/maplibre-gl-5.24.1/maplibre-gl.css" rel="stylesheet" />
+  <script src="../../shared/js/info.js"></script>   <!-- hover-box text, shared by all maps -->
+  <script src="../../shared/js/legend-toggle.js"></script>   <!-- minimize / expand button of the legend -->
+  <script src="../../shared/js/detail-basemap.js"></script>   <!-- OpenStreetMap detail when zoomed in -->
+
+  <style>
+    /* ---- Colours, in one place so every map in the series can share them ---- */
+    :root {
+      --space: #010b19;   /* near-black space around the globe */
+      --ocean: #132f55;   /* deep navy sea */
+      --land: #3e5a55;    /* dark green-grey land */
+      --border: #b98a96;  /* muted pink borders */
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      background: var(--space);
+    }
+
+    #map {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+    }
+
+    /* ---- Legend (bottom left), same as map 2 ---- */
+    #legend {
+      position: absolute; bottom: 30px; left: 12px; z-index: 1;
+      background: #222222;  /* dark legend box */ color: #ffffff;
+      padding: 14px 18px; border-radius: 6px;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif; font-size: 13px; min-width: 150px;
+    }
+    #legend h4 { margin: 0 0 8px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #e6e6e6; }
+    .legend-item { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; cursor: pointer; user-select: none; }
+    .legend-item.off { opacity: .35; }
+    .swatch { width: 22px; height: 4px; border-radius: 2px; flex-shrink: 0; }
+    .ctry { width: 10px; height: 10px; border: 1.5px solid #ffffff; border-radius: 2px; margin: 0 6px; flex-shrink: 0; }
+    #legend h4 + .legend-item { margin-top: 0; }
+    #legend .legend-item + h4 { margin-top: 12px; }
+    .legend-note { margin-top: 6px; font-size: 11px; color: #cccccc; }
+
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #ffffff;
+      color: #000;
+      font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.45;
+      padding: 10px 12px;
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      max-width: 280px;
+      z-index: 2;
+      display: none;
+    }
+
+    #tooltip b { display: block; margin-bottom: 3px; font-size: 13px; }
+    #tooltip .row { margin-top: 2px; }
+    #tooltip .label { color: #777; font-size: 11px; }
+
+    /* Small source credit, bottom right (MapLibre's own attribution box) */
+    .maplibregl-ctrl-attrib { font-family: Arial, "Liberation Sans", Helvetica, sans-serif; }
+
+    /* ---- Credits box (bottom right): dark, like the legend ---- */
+    .maplibregl-ctrl-attrib, .maplibregl-ctrl-attrib.maplibregl-compact { background: #222222 !important; color: #ffffff; }
+    .maplibregl-ctrl-attrib a { color: #cccccc !important; }
+    .maplibregl-ctrl-attrib-button { filter: invert(1); background-color: transparent !important; }
+  </style>
+  <style> * { font-family: Arial, "Liberation Sans", Helvetica, sans-serif !important; } </style>
+</head>
+
+<body>
+  <div id="map"></div>
+  <div id="legend"></div>
+  <div id="tooltip"></div>
+
+  <script>
+    // ------------------------------------------------------------------
+    // I. Data files (all in this repo, no external services)
+    // ------------------------------------------------------------------
+    // The five country folders of this site: each flow and outline is read from its own
+    // country's data/ folder and tagged with "_country", so this map always shows the
+    // same data as the country pages. The same file is map1/ of every country page;
+    // only the start view differs (each page opens on its own country, see START_VIEWS).
+    const CASE_FOLDERS = { "Somalia": "Somalia", "Colombia": "Colombia", "Myanmar": "Myanmar", "Iraq": "Iraq", "Afghanistan": "Afghanistan" };
+    const caseUrl = (folder, file) => `../../${folder}/data/${file}`;   // e.g. ../../Iraq/data/outline.geojson
+    const COUNTRIES_URL   = "../../shared/basemap/world-countries-50m.geojson";    // Natural Earth 1:50m, public domain
+    const LABELS_URL      = "../../shared/basemap/world-labels.geojson";           // country, city and sea names (Natural Earth)
+    const FONTS_URL       = new URL("../../shared/fonts/", location.href).href + "{fontstack}/{range}.pbf";  // label fonts, stored in the repo
+
+    // Legend order / colours, kept consistent with the rest of the series
+    const ORDER = ["people", "weapons", "drugs", "other"];
+    const COLOR_BY_TYPE = {
+      "drugs":   "#b22222",  // red, a bit lighter than the old dark red #8b0000 (same as map 2)
+      "weapons": "#ff7a00",  // orange     (same as map 2)
+      "people":  "#ffd400",  // yellow     (a little deeper than #ffff00)
+      "other":   "#6a1b9a"   // purple     (same as map 2)
+    };
+
+    // Read the CSS colours so they only need changing in one place
+    const css = getComputedStyle(document.documentElement);
+    const COLORS = {
+      space:  css.getPropertyValue("--space").trim(),
+      ocean:  css.getPropertyValue("--ocean").trim(),
+      land:   css.getPropertyValue("--land").trim(),
+      border: css.getPropertyValue("--border").trim()
+    };
+
+    // ------------------------------------------------------------------
+    // II. The basemap: a style we write ourselves instead of a Mapbox style URL.
+    //     Ocean = background layer, land and borders = one GeoJSON of countries.
+    // ------------------------------------------------------------------
+    const style = {
+      version: 8,
+      glyphs: FONTS_URL,
+      projection: { type: "globe" },
+      // Solid navy sky, no atmosphere glow (same idea as setFog in the Mapbox version)
+      sky: {
+        "sky-color": COLORS.space,
+        "horizon-color": COLORS.space,
+        "fog-color": COLORS.space,
+        "atmosphere-blend": 0
+      },
+      sources: {
+        countries: {
+          type: "geojson",
+          data: COUNTRIES_URL,
+          attribution: '<a href="https://www.naturalearthdata.com/">Natural Earth</a> · Data: GSP, University of Oxford'
+        },
+        labels: { type: "geojson", data: LABELS_URL },
+        outline: { type: "geojson", data: { type: "FeatureCollection", features: [] } }   // filled in on load (IV)
+      },
+      layers: [
+        { id: "ocean", type: "background", paint: { "background-color": COLORS.ocean } },
+        { id: "land", type: "fill", source: "countries", paint: { "fill-color": COLORS.land } },
+        { id: "borders", type: "line", source: "countries",
+          paint: { "line-color": COLORS.border, "line-width": 0.6, "line-opacity": 0.7 } },
+        { id: "focus-outline", type: "line", source: "outline",
+          paint: { "line-color": "#ffffff", "line-width": 3 } },
+
+        // ---- Labels (all appear gradually as you zoom in) ----
+        // Oceans and seas: light blue italics
+        { id: "sea-labels", type: "symbol", source: "labels",
+          filter: ["all", ["==", ["get", "kind"], "sea"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Italic"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 1, 10, 5, 14],
+            "text-letter-spacing": 0.15, "text-max-width": 6, "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#6f93c4" }
+        },
+        // Countries: white, semibold
+        { id: "country-labels", type: "symbol", source: "labels",
+          filter: ["all", ["==", ["get", "kind"], "country"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Bold"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 2, 11, 5, 15, 8, 18],
+            "text-max-width": 8, "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#ffffff", "text-halo-color": "rgba(0, 0, 0, 0.45)", "text-halo-width": 1 }
+        },
+        // Cities: small white dot + name beside it
+        { id: "city-labels", type: "symbol", source: "labels", minzoom: 3,
+          filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          layout: {
+            "text-field": ["get", "name"], "text-font": ["LiberationSans-Regular"],
+            "text-size": ["interpolate", ["linear"], ["zoom"], 3, 10, 8, 13],
+            "text-anchor": "bottom", "text-offset": [0, -0.4], "symbol-sort-key": ["get", "rank"]
+          },
+          paint: { "text-color": "#e8edf2", "text-halo-color": "rgba(0, 0, 0, 0.5)", "text-halo-width": 1 }
+        },
+        { id: "city-dots", type: "circle", source: "labels", minzoom: 3,
+          filter: ["all", ["==", ["get", "kind"], "city"], ["<=", ["floor", ["get", "min_zoom"]], ["zoom"]]],
+          paint: { "circle-radius": 2.2, "circle-color": "#ffffff", "circle-stroke-color": "#1b2b2a", "circle-stroke-width": 0.8 }
+        }
+      ]
+    };
+
+    // Start view of each page: centred on its own country (the folder in the address,
+    // e.g. .../Somalia/map1/), at a zoom that keeps the whole globe in view
+    const START_VIEWS = {
+      Somalia:  { center: [46, 6],   zoom: 1.9 },
+      Colombia: { center: [-73, 4],  zoom: 1.9 },
+      Myanmar:  { center: [98, 18],  zoom: 1.9 },
+      Iraq:     { center: [44, 33],  zoom: 1.9 },
+      Afghanistan: { center: [66, 34], zoom: 1.9 }
+    };
+    function startView() {
+      const folder = Object.values(CASE_FOLDERS).find(f => location.pathname.includes(`/${f}/`));
+      return START_VIEWS[folder] || { center: [40, 12], zoom: 1.6 };
+    }
+
+    // Curved flows: each straight line is bent into an arc (same helpers as map 2,
+    // done in Web Mercator so the curves match map 2)
+    const R = 6378137;
+    const toMerc = ([lon, lat]) => [R * lon * Math.PI / 180, R * Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360))];
+    const toLonLat = ([x, y]) => [x / R * 180 / Math.PI, (2 * Math.atan(Math.exp(y / R)) - Math.PI / 2) * 180 / Math.PI];
+
+    function arc(from, to, bend = 0.25, steps = 48) {
+      // Go the short way round: e.g. Tonga (-175) -> Australia (134) heads west across
+      // the Pacific (to -226) instead of east across the whole world
+      to = [to[0] + 360 * Math.round((from[0] - to[0]) / 360), to[1]];
+      const a = toMerc(from), b = toMerc(to);
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      const dx = b[0] - a[0], dy = b[1] - a[1];
+      const c = [mx - dy * bend, my + dx * bend];          // control point, pushed sideways
+      const pts = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, u = 1 - t;
+        pts.push([u*u*a[0] + 2*u*t*c[0] + t*t*b[0], u*u*a[1] + 2*u*t*c[1] + t*t*b[1]]);
+      }
+      return splitAtDateLine(pts.map(toLonLat));
+    }
+
+    // A line that runs past the edge of the map (longitude beyond +/-180) is cut there
+    // and continues from the opposite edge, so it leaves on one side and comes back on the other
+    function splitAtDateLine(coords) {
+      const world = lon => Math.floor((lon + 180) / 360);            // 0 = the normal -180..180 map
+      const parts = [[]];
+      coords.forEach(([lon, lat], i) => {
+        if (i > 0) {
+          const [plon, plat] = coords[i - 1];
+          const k = world(plon), k2 = world(lon);
+          if (k !== k2) {                                             // crossed the edge
+            const edge = (k2 > k ? 180 : -180) + 360 * k;
+            const y = plat + (edge - plon) / (lon - plon) * (lat - plat);
+            const e = edge - 360 * k;                                 // +180 or -180
+            parts[parts.length - 1].push([e, y]);
+            parts.push([[-e, y]]);
+          }
+        }
+        parts[parts.length - 1].push([lon - 360 * world(lon), lat]);
+      });
+      return parts;
+    }
+
+    const map = new maplibregl.Map({
+      container: "map",
+      style: style,
+      ...startView()          // this page's own country (see START_VIEWS below)
+    });
+
+    // ------------------------------------------------------------------
+    // III. Legend and filtering (unchanged from the Mapbox version)
+    // ------------------------------------------------------------------
+    // Countries in the dataset (each flow and location carries "_country"); click to hide / show
+    const COUNTRIES = Object.keys(CASE_FOLDERS);
+    const activeCountries = new Set(COUNTRIES);
+    const countryFilter = () => ["in", ["get", "_country"], ["literal", [...activeCountries]]];
+    // One "Country" block in the legend: a small white square + name per country
+    function countryLegend(legend, onChange) {
+      legend.insertAdjacentHTML("beforeend", "<h4>Country</h4>");
+      COUNTRIES.forEach(c => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `<div class="ctry"></div><span>${c}</span>`;
+        item.onclick = () => {
+          activeCountries.has(c) ? activeCountries.delete(c) : activeCountries.add(c);
+          item.classList.toggle("off", !activeCountries.has(c));
+          onChange();
+        };
+        legend.appendChild(item);
+      });
+    }
+
+    let activeTypes = new Set();
+    let colorMap = {};
+    let allTypes = [];
+
+    function buildLineColorExpression() {
+      const expr = ["match", ["get", "_type"]];
+      allTypes.forEach(t => expr.push(t, colorMap[t]));
+      expr.push("#ffffff");
+      return expr;
+    }
+
+    function buildLineFilter() {
+      return ["all", ["in", ["get", "_type"], ["literal", [...activeTypes]]], countryFilter()];
+    }
+
+    function applyFilter() {
+      if (map.getLayer("animated-line")) map.setFilter("animated-line", buildLineFilter());
+      if (map.getLayer("flow-highlight")) map.setFilter("flow-highlight", buildLineFilter());   // hidden flows can't light up
+      if (map.getLayer("focus-outline")) map.setFilter("focus-outline", countryFilter());   // outline only the countries shown
+    }
+
+    const capitalise = s => s.charAt(0).toUpperCase() + s.slice(1);
+
+    function buildLegend() {
+      const legend = document.getElementById("legend");
+      legend.innerHTML = "";
+      countryLegend(legend, applyFilter);
+      legend.insertAdjacentHTML("beforeend", "<h4>Illicit Flow Type</h4>");
+
+      allTypes.forEach(type => {
+        const item = document.createElement("div");
+        item.className = "legend-item";
+        item.innerHTML = `
+          <div class="swatch" style="background:${colorMap[type]};"></div>
+          <span>${capitalise(type)}</span>
+        `;
+        item.addEventListener("click", () => {
+          if (activeTypes.has(type)) {
+            activeTypes.delete(type);
+            item.classList.add("off");
+          } else {
+            activeTypes.add(type);
+            item.classList.remove("off");
+          }
+          applyFilter();
+        });
+        legend.appendChild(item);
+      });
+      legend.insertAdjacentHTML("beforeend", '<div class="legend-note">Click to hide / show</div>');
+    }
+
+    // ------------------------------------------------------------------
+    // IV. Load the connections and draw them
+    // ------------------------------------------------------------------
+    map.on("load", async () => {
+      // OpenStreetMap coastline and borders (shared/js/detail-basemap.js), in this globe's green colours
+      addDetailBasemap(map, COLORS.ocean, { land: COLORS.land, border: COLORS.border, wetland: "#4c6b70", road: "rgba(255, 255, 255, 0.25)", text: "#e8edf2", halo: "rgba(0, 0, 0, 0.5)" });
+
+      // The five countries' files, joined into one collection; each feature gets "_country"
+      // (the country of the folder it came from), used by the legend's country filter
+      async function loadCases(file) {
+        const parts = await Promise.all(Object.entries(CASE_FOLDERS).map(async ([country, folder]) => {
+          const fc = await fetch(caseUrl(folder, file)).then(r => r.json());
+          fc.features.forEach(f => { f.properties = { ...f.properties, _country: country }; });
+          return fc.features;
+        }));
+        return { type: "FeatureCollection", features: parts.flat() };
+      }
+      const [data, outline] = await Promise.all([loadCases("connections_unique.geojson"), loadCases("outline.geojson")]);
+      // Bend each flow into a curve, the same arcs as map 2
+      data.features.forEach(f => {
+        const [from, to] = f.geometry.coordinates;
+        const parts = arc(from, to);
+        f.geometry = parts.length === 1 ? { type: "LineString", coordinates: parts[0] }
+                                        : { type: "MultiLineString", coordinates: parts };
+      });
+      map.getSource("outline").setData(outline);   // the five countries' borders, outlined in white, detailed (scripts/make_outline.py)
+
+      // Flow types present in the data, sorted by ORDER
+      const typesSet = new Set();
+      data.features.forEach(f => {
+        const t = f.properties && f.properties._type;
+        if (t) typesSet.add(t.toLowerCase());
+      });
+      allTypes = [...typesSet].sort((a, b) => ORDER.indexOf(a) - ORDER.indexOf(b));
+      allTypes.forEach(t => {
+        colorMap[t] = COLOR_BY_TYPE[t] || "#ffffff";
+        activeTypes.add(t);
+      });
+
+      // generateId: gives each flow a number, so the one under the mouse can be marked "hover"
+      map.addSource("connections", { type: "geojson", data: data, generateId: true });
+
+      // Hover highlight: a light-cyan glow under the flow the mouse is on
+      // (invisible for every other flow; switched on with feature-state "hover", see tooltips below)
+      const lit = (on, off = 0) => ["case", ["boolean", ["feature-state", "hover"], false], on, off];
+      map.addLayer({
+        id: "flow-highlight",
+        type: "line",
+        source: "connections",
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: {
+          "line-color": "#8ff3ff",      // light cyan
+          "line-width": lit(5),
+          "line-blur": 1.5,
+          "line-opacity": lit(0.95)
+        }
+      });
+
+      map.addLayer({
+        id: "animated-line",
+        type: "line",
+        source: "connections",
+        paint: {
+          "line-width": ["case", ["boolean", ["feature-state", "hover"], false], 2, 1.2],   // hovered flow a bit thicker
+          "line-dasharray": [0, 4, 3],
+          "line-color": buildLineColorExpression(),
+          "line-opacity": 1
+        }
+      });
+
+      buildLegend();
+      addLegendToggle();   // minimize / expand button (shared/js/legend-toggle.js)
+      applyFilter();
+
+      // ---- Tooltips ----
+      const tooltip = document.getElementById("tooltip");
+      const row = (label, value) =>
+        value ? `<div class="row"><span class="label">${label}:</span> ${value}</div>` : "";
+
+      let hovered = null;   // id of the flow under the mouse
+      const setHover = id => {
+        if (hovered !== null) map.setFeatureState({ source: "connections", id: hovered }, { hover: false });
+        hovered = id;
+        if (id !== null) map.setFeatureState({ source: "connections", id }, { hover: true });
+      };
+
+      map.on("mousemove", "animated-line", (e) => {
+        if (!e.features.length) return;
+        if (e.features[0].id !== hovered) setHover(e.features[0].id);
+        const p = e.features[0].properties;
+        map.getCanvas().style.cursor = "pointer";
+        tooltip.style.display = "block";
+        tooltip.style.left = (e.point.x + 12) + "px";
+        tooltip.style.top = (e.point.y + 12) + "px";
+        tooltip.innerHTML = flowInfo(p);
+      });
+      map.on("mouseleave", "animated-line", () => {
+        setHover(null);
+        map.getCanvas().style.cursor = "";
+        tooltip.style.display = "none";
+      });
+
+      // ---- Animated dashes: cycle through dash patterns so lines appear to flow ----
+      const dashArraySequence = [
+        [0,4,3],[0.5,4,2.5],[1,4,2],[1.5,4,1.5],[2,4,1],[2.5,4,0.5],[3,4,0],
+        [0,0.5,3,3.5],[0,1,3,3],[0,1.5,3,2.5],[0,2,3,2],[0,2.5,3,1.5],[0,3,3,1],[0,3.5,3,0.5]
+      ];
+      let step = 0;
+      function animateDashArray(timestamp) {
+        const newStep = Math.floor((timestamp / 50) % dashArraySequence.length);
+        if (newStep !== step) {
+          map.setPaintProperty("animated-line", "line-dasharray", dashArraySequence[newStep]);
+          step = newStep;
+        }
+        requestAnimationFrame(animateDashArray);
+      }
+      animateDashArray(0);
+    });
+  </script>
+</body>
+</html>
