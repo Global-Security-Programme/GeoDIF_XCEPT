@@ -11,7 +11,7 @@ index.html                 landing page: one card per country
 
 Afghanistan/               same layout as Somalia (maps 1 and 2) and same table format;
                            tables: afghanistan_map_unique_connections.csv, afghanistan_map_locations.csv,
-                           outline.geojson = Natural Earth Afghanistan; cover.jpeg = cover photo (to add)
+                           outline.geojson = Natural Earth Afghanistan; cover.jpeg = image.jpg in black and white
 
 Colombia/                  same layout as Somalia (maps 1 and 2); tables are the two
                            "... XCEPT.xlsx" files, outline.geojson = Natural Earth Colombia
